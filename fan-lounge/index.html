@@ -530,7 +530,7 @@ input[type=checkbox]{accent-color:var(--acc)}
   <div class="ed">
     <div class="prev" id="prev"></div>
     <div>
-      <div class="ai"><span class="lab">분위기로 꾸미기 · 누를 때마다 새로 잡아 줘요</span><div class="moods" id="moods"></div></div>
+      <div class="ai autod"><label class="lab" for="adIn" style="margin-top:0">어떤 느낌으로 꾸밀까요?</label><div class="pair"><input class="fld" id="adIn" maxlength="40" placeholder="예: 보라색 별밤, 생일 축하 느낌"><button class="primary" id="adGo" type="button" style="margin-top:0;width:auto;flex:none;padding:0 16px;height:44px;min-height:44px">꾸며 줘</button></div><div class="moods" id="moods" style="margin-top:8px"></div><div class="help">누를 때마다 새로 꾸며 줘요. 꾸민 뒤 아래에서 하나씩 고칠 수 있어요.</div></div>
       <span class="lab">배경</span><div class="swatches" id="edBg"></div>
       <span class="lab">테두리</span><div class="swatches" id="edFr"></div>
       <label class="lab" for="edT">이름</label><input class="fld" id="edT" maxlength="14">
@@ -1414,10 +1414,19 @@ const MOODS=[
   {n:'리본 공주',bgc:['#FFF0F6','#F7B6D2'],frc:'#FF8FB1',st:[3,3,5,0,2],s:'우리 공주님'},
   {n:'레트로',bgc:['#FFF1B8','#FF9F6B'],frc:'#3B2A26',st:[1,0,4,2,6],s:'since debut'}];
 $('#moods').innerHTML=MOODS.map((m,i)=>`<button type="button" data-m="${i}">${m.n}</button>`).join('');
-$('#moods').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=MOODS[+b.dataset.m];snap();
+const AD_COL=[[/핑크|분홍|딸기|체리/,['#FFE4EC','#FF8FB1']],[/하늘|파랑|블루|바다|여름/,['#D6F1FF','#6FA8F0']],[/보라|퍼플|라벤더/,['#EEE6FF','#A68BEB']],[/노랑|옐로|레몬|햇살/,['#FFF6C8','#FFC94D']],[/초록|그린|민트|숲/,['#DDF6EA','#6FCB98']],[/검정|블랙|시크|밤|별밤/,['#2B2A4A','#4A3F6B']],[/빨강|레드|크리스마스/,['#FFE1E1','#E8456B']],[/주황|오렌지|레트로|가을/,['#FFF1B8','#FF9F6B']],[/하양|화이트|겨울|눈/,['#FFFFFF','#E3ECF7']]];
+const AD_STK=[[/생일|축하|케이크|파티/,[0,3,5,2]],[/별|반짝|밤|우주/,[1,2,1,2]],[/하트|사랑|러브/,[0,0,3]],[/꽃|봄|벚꽃/,[6,6,0]],[/구름|하늘|몽글/,[4,4,2]],[/리본|공주|귀여/,[3,3,0]],[/왕관|퀸|킹|레전드/,[5,1,2]]];
+const AD_LINE=[[/생일|축하/,'HAPPY BIRTHDAY'],[/데뷔|기념/,'since debut'],[/컴백/,'COMEBACK!'],[/사랑|하트|러브/,'오늘도 사랑해'],[/별|밤/,'반짝이는 오늘'],[/봄|꽃/,'봄날의 너에게'],[/여름|바다/,'여름이 오면'],[/겨울|눈|크리스마스/,'따뜻한 겨울'],[/시크|블랙/,'ONLY YOU']];
+function autoDeco(q){q=String(q||'').toLowerCase();const pick=(arr,f)=>{const m=arr.filter(([r])=>r.test(q));return m.length?m[Math.random()*m.length|0][1]:f};
+  const base=MOODS[Math.random()*MOODS.length|0];const bgc=pick(AD_COL,base.bgc),st=[...new Set([...pick(AD_STK,[]),...base.st])].slice(0,5),line=pick(AD_LINE,null);
+  return {n:'',bgc,frc:/레트로|시크|액자|테두리/.test(q)?(lum(bgc[0])<.4?'#F7C948':'#3B2A26'):null,st,s:line||base.s}}
+$('#adGo').onclick=()=>{applyMood(autoDeco($('#adIn').value),true);toast('꾸몄어요 · 마음에 안 들면 다시 눌러 보세요')};
+$('#adIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#adGo').click()}});
+$('#moods').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;$('#adIn').value=MOODS[+b.dataset.m].n;applyMood(MOODS[+b.dataset.m])};
+function applyMood(m,force){snap();
   const spots=[[30,34],[170,34],[24,120],[176,110],[30,206],[170,206],[100,26],[60,214],[140,214]].sort(()=>Math.random()-.5);
   const n=5+(Math.random()*3|0);ed.st=Array.from({length:n},(_,i)=>[m.st[i%m.st.length],spots[i][0]+(Math.random()*10-5),spots[i][1]+(Math.random()*10-5),18+Math.random()*26,Math.round(Math.random()*50-25)]);
-  ed.bgc=m.bgc;ed.frc=m.frc;if(!ed.s)ed.s=m.s;if(!ed.t)ed.t='루미';sel=-1;$('#edT').value=ed.t;$('#edS').value=ed.s;drawEd()};
+  ed.bgc=m.bgc;ed.frc=m.frc||null;if(!ed.s||force)ed.s=m.s;if(!ed.t)ed.t=cafeName.slice(0,14);sel=-1;$('#edT').value=ed.t;$('#edS').value=ed.s;drawEd()}
 
 /* ---------- places & music ---------- */
 $('#bPlaces').onclick=()=>{const o=$('#places').classList.toggle('open');$('#bPlaces').setAttribute('aria-expanded',o)};
