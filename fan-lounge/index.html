@@ -147,6 +147,40 @@ input[type=range]{accent-color:var(--acc);width:120px}
 .bngrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 @media (max-width:640px){.bngrid{grid-template-columns:1fr;gap:0}}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
+.enter>.panel{width:min(880px,100%);padding:0 0 22px;overflow:auto}
+.enter>.panel>*:not(.ehero){margin-left:28px;margin-right:28px}
+.enter>.panel>.primary{width:calc(100% - 56px)}
+.ehero{position:relative;padding:30px 28px 24px;background:radial-gradient(120% 140% at 0% 0%,rgba(255,163,194,.38),transparent 60%),radial-gradient(90% 120% at 100% 0%,rgba(185,162,255,.30),transparent 60%);border-bottom:1px solid var(--edge);border-radius:20px 20px 0 0}
+.ehero h2{font-size:34px;letter-spacing:-.02em}.ehero .en{margin:0 0 6px;color:var(--accTop)}
+.ehero p{margin:10px 0 0;max-width:460px;color:rgba(255,240,244,.82)}
+.espark{position:absolute;right:28px;top:26px;font-size:22px;letter-spacing:6px;color:#FFD9E6;opacity:.8}
+.ecols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}
+@media (max-width:720px){.ecols{grid-template-columns:1fr;gap:20px}.ehero h2{font-size:28px}}
+.estep{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin-bottom:12px}
+.estep b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:var(--accInk);font-size:12px}
+.enter .cafes{max-height:168px;gap:8px}
+.enter .cafe{min-height:52px;padding:0 14px 0 10px;justify-content:flex-start}
+.cafe .ci{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#3A0A1C;background:linear-gradient(135deg,#FFC2D4,#C9C2FF)}
+.enter .cafe b{flex:1}
+.eme{display:flex;gap:16px;align-items:center}
+.eav{flex:none;width:104px;height:120px;border-radius:18px;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.12),rgba(255,255,255,.02));display:grid;place-items:center}
+.eav svg{width:96px;height:112px}
+.enick{flex:1;min-width:0}
+.enter .tile{padding:12px 4px 10px;transition:transform .15s}.enter .tile:hover{transform:translateY(-2px)}
+.enter .sw{width:36px;height:36px;position:relative}
+.enter .sw[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px rgba(255,127,166,.45)}
+.enter details{margin-top:12px}
+.lswrap{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;margin-top:12px}
+@media (max-width:520px){.lswrap{grid-template-columns:1fr}.lsprev{justify-self:center}}
+.lsprev{width:150px;height:200px;border-radius:18px;background:radial-gradient(circle at 50% 35%,#2A1830,#140B16);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px var(--edge)}
+.lsprev svg{width:120px;height:160px}
+.lsprev.bl svg{animation:lswave 1.2s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes lswave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.lstog{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:14px}.lstog input{width:18px;height:18px;accent-color:var(--acc)}
+.lsrow{display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px 12px;border:1px solid var(--edge);border-radius:14px;background:var(--glass2)}
+.lsrow svg{width:30px;height:40px;flex:none}.lsrow div{flex:1;font-size:13.5px}.lsrow small{display:block;color:var(--soft);font-size:12px}
+.lsrow button{border:1px solid var(--edge);background:var(--glass2);color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:700}
+.lsopen{margin:0 0 12px}
 .seg button{border:1px solid var(--edge);background:var(--glass2);color:var(--ink);border-radius:99px;padding:7px 13px;font-size:13.5px}
 .seg button[aria-pressed=true]{border-color:var(--acc);background:rgba(255,127,166,.16);font-weight:700}
 .stkadd{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -257,6 +291,13 @@ input[type=range]{accent-color:var(--acc);width:120px}
 .loading{position:fixed;inset:0;display:grid;place-items:center;color:var(--soft);font-size:14px;z-index:1}
 @media(max-width:640px){.hint{display:none}.place{padding:10px 12px}.place .nm{font-size:17px}.dock{gap:2px}.dock button{padding:0 10px;font-size:13.5px}.dock form{flex:1 1 100%}.dock input{width:100%}.places{bottom:124px}.tv{bottom:128px}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
+/* lines only where needed: inputs and selected states keep a border, containers don't */
+:root{--glass2:rgba(255,255,255,.07)}
+.panel,.toast{border-color:transparent}
+.tag .nm,.places button,.evcard,.cafe,.tile,.icon,.ghost,.ai,.stk,.songs li,.moods button,.lsrow,.lsrow button,.seg button,#bnEmo button,.bnsel,.gift,.spaces label,.xbtn,.fstats div,.chatlog li .msg{border-color:transparent}
+.prow{border-top-color:transparent}.chathead{border-bottom-color:transparent}.chatform{border-top-color:transparent}
+.contribs li.mine{box-shadow:none}
+.lsprev{box-shadow:none}.ehero{border-bottom:0}
 </style>
 </head>
 <body>
@@ -311,24 +352,35 @@ input[type=range]{accent-color:var(--acc);width:120px}
   <div class="queue" id="tvQueue" aria-label="다음 곡"></div>
 </div>
 
-<div class="sheet open" id="enter"><div class="panel">
-  <h2>덕질 라운지</h2>
-  <div class="en">FAN LOUNGE</div>
-  <h3>최애 라운지에 같이 모여요.</h3>
-  <p>같은 라운지 이름을 적은 팬들끼리 한 공간에 모여요. 전시장에서 포카를 자랑하고, 앨범 듣기 존에서 같이 들어요. 생일카페 · 전광판 같은 이벤트는 라운지 안에서 직접 만들어요.</p>
-  <span class="lab">지금 열려 있는 라운지</span>
-  <div class="cafes" id="eList"></div>
-  <label class="lab" for="eCafe">들어갈 라운지 · 아이돌이나 그룹 이름, 목록에 없으면 새로 열려요</label>
-  <input class="fld" id="eCafe" maxlength="24" value="루미">
-  <div class="help">「루미」는 예시로 만든 가상의 아이돌이에요.</div>
-  <div id="eSpaces"></div>
-  <span class="lab">소품</span>
-  <div class="tiles" id="eAccs"></div>
-  <span class="lab">옷 색</span>
-  <div class="swatches" id="eColors"></div>
-  <label class="lab" for="eNick">닉네임</label>
-  <div class="pair"><input class="fld" id="eNick" maxlength="10"><button class="icon" id="eRand" type="button" aria-label="닉네임 다시 뽑기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg></button></div>
-  <div class="help">랜덤으로 정해드렸어요. 직접 바꿔도 괜찮아요.</div>
+<div class="sheet open wide enter" id="enter"><div class="panel">
+  <header class="ehero">
+    <div class="espark" aria-hidden="true">✦ ✧ ✦</div>
+    <div class="en">FAN LOUNGE</div>
+    <h2>덕질 라운지</h2>
+    <p>같은 라운지에 들어온 팬들과 포카를 자랑하고, 컴백 앨범을 같이 들어요.</p>
+  </header>
+  <div class="ecols">
+    <section class="ecol">
+      <div class="estep"><b>1</b>라운지 고르기</div>
+      <div class="cafes" id="eList"></div>
+      <label class="lab" for="eCafe">라운지 이름 · 목록에 없으면 새로 열려요</label>
+      <input class="fld" id="eCafe" maxlength="24" value="루미" placeholder="아이돌이나 그룹 이름">
+      <div class="help">「루미」는 예시로 만든 가상의 아이돌이에요.</div>
+      <div id="eSpaces"></div>
+    </section>
+    <section class="ecol">
+      <div class="estep"><b>2</b>내 모습 꾸미기</div>
+      <div class="eme"><div class="eav" id="eAv"></div>
+        <div class="enick"><label class="lab" for="eNick" style="margin-top:0">닉네임</label>
+          <div class="pair"><input class="fld" id="eNick" maxlength="10"><button class="icon" id="eRand" type="button" aria-label="닉네임 다시 뽑기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg></button></div>
+          <div class="help">랜덤으로 정했어요. 바꿔도 괜찮아요.</div></div></div>
+      <span class="lab">소품</span>
+      <div class="tiles" id="eAccs"></div>
+      <div id="eLs"></div>
+      <span class="lab">옷 색</span>
+      <div class="swatches" id="eColors"></div>
+    </section>
+  </div>
   <button class="primary" id="eGo">들어가기</button>
   <details><summary>덕질 라운지 안내</summary><p style="margin-top:8px">계정 없이 들어와요. 다른 팬에게는 닉네임, 옷, 들고 있는 포카, 한마디, 공유한 곡만 보여요. 바인더는 이 브라우저에만 저장돼요. 같은 라운지의 팬끼리는 서버를 거치지 않고 브라우저끼리 직접 연결돼요.</p></details>
 </div></div>
@@ -367,7 +419,7 @@ input[type=range]{accent-color:var(--acc);width:120px}
   <button class="xbtn" data-close aria-label="닫기">✕</button>
   <div class="fhead"><span class="line2">2</span><div><div class="fst">강남역 · 2호선 전광판</div><h2 id="fundTitle">전광판 광고</h2></div></div>
   <div class="ledcard">
-    <div class="ledlab">강남역 전광판 광고까지</div>
+    <div class="ledlab" id="fundLab">전광판 광고가 걸리기까지 100%만 더 채우면 돼요!</div>
     <div class="ledrow"><b id="fundPct">0%</b><span id="fundCnt"></span></div>
     <div class="fundbar"><i id="fundBar"></i><em style="left:25%"></em><em style="left:50%"></em><em style="left:75%"></em></div>
     <div class="ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div>
@@ -429,10 +481,24 @@ input[type=range]{accent-color:var(--acc);width:120px}
   <div class="btnrow" style="margin-top:20px"><button class="ghost" data-close>닫기</button><button class="primary" id="giftAll" style="margin-top:0">모두 받기</button></div>
 </div></div>
 
+<div class="sheet" id="lsSheet"><div class="panel">
+  <button class="xbtn" data-close aria-label="닫기">✕</button>
+  <h2>응원봉 꾸미기</h2>
+  <div class="en">LIGHT STICK</div>
+  <div class="lswrap"><div class="lsprev" id="lsPrev"></div>
+    <div class="lsctl">
+      <span class="lab" style="margin-top:0">빛 색</span><div class="swatches" id="lsC"></div>
+      <span class="lab">머리 모양</span><div class="seg" id="lsSh"></div>
+      <span class="lab">손잡이</span><div class="seg" id="lsHc"></div>
+      <label class="lstog"><input type="checkbox" id="lsBl"> 반짝이면서 흔들기</label>
+    </div></div>
+  <div class="btnrow" style="margin-top:20px"><button class="ghost" data-close>닫기</button><button class="primary" id="lsSet" style="margin-top:0">이 응원봉 들기</button></div>
+</div></div>
 <div class="sheet wide" id="binder"><div class="panel">
   <h2>내 바인더</h2>
   <div class="en">MY BINDER</div>
   <p id="binderNote"></p>
+  <button class="ghost lsopen" id="bLs" type="button">응원봉 꾸미기</button>
   <div class="grid" id="binderGrid"></div>
   <h2 style="font-size:20px;margin-top:28px">받은 특전</h2>
   <p id="myGiftNote"></p>
@@ -482,6 +548,14 @@ const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearT
 /* ---------- cards ---------- */
 const COLORS=['#F2B33D','#E8657A','#4E9C86','#5B86D6','#9C7BD3','#E9E1D3'];
 const ACCS=['없음','머리띠','리본','응원봉'];
+const LS_C=['#FF7FA6','#FF4D6D','#B9A2FF','#6FC3FF','#7BE0B4','#FFD36E','#FF9F43','#FFFFFF'],LS_SH=['동그라미','하트','별','큐브'],LS_HC=[['흰색','#F4F2F0'],['검정','#2B2730'],['골드','#C9A45C'],['핑크','#F7B6C8']];
+const LS_DEF={c:'#FF7FA6',sh:0,hc:0,bl:1};
+function cleanLs(l){if(!l||typeof l!=='object')return {...LS_DEF};return {c:typeof l.c==='string'&&/^#[0-9a-f]{6}$/i.test(l.c)?l.c:LS_DEF.c,sh:Math.max(0,Math.min(3,l.sh|0)),hc:Math.max(0,Math.min(3,l.hc|0)),bl:l.bl?1:0}}
+let lsUid=0;
+function lsSvg(l){l=cleanLs(l);const id='lg'+(++lsUid),c=l.c,hc=LS_HC[l.hc][1];
+  const star=Array.from({length:10},(_,i)=>{const r=i%2?13:30,a=-Math.PI/2+i*Math.PI/5;return (60+r*Math.cos(a)).toFixed(1)+','+(42+r*Math.sin(a)).toFixed(1)}).join(' ');
+  const head=[`<circle cx="60" cy="40" r="26"/>`,`<path d="M60 68C22 44 28 12 48 16c6 1 11 6 12 12 1-6 6-11 12-12 20-4 26 28-12 52z"/>`,`<polygon points="${star}" stroke-linejoin="round"/>`,`<rect x="36" y="16" width="48" height="48" rx="9"/>`][l.sh];
+  return `<svg viewBox="0 0 120 160" aria-hidden="true"><defs><radialGradient id="${id}"><stop offset="0" stop-color="${c}" stop-opacity=".75"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="40" r="56" fill="url(#${id})"/><g fill="${c}" stroke="#FFFFFF" stroke-width="3.5">${head}</g><circle cx="52" cy="32" r="6" fill="#fff" opacity=".55"/><rect x="52" y="68" width="16" height="84" rx="7" fill="${hc}" stroke="rgba(0,0,0,.18)"/><rect x="50" y="72" width="20" height="9" rx="3" fill="${c}" opacity=".85"/><rect x="55" y="98" width="10" height="6" rx="2" fill="rgba(0,0,0,.18)"/></svg>`}
 const BGS=[['#FFD1DC','#FF8FB1'],['#CDE7FF','#7FA8F5'],['#FFF1B8','#FFBE4D'],['#D4F3E2','#6FCB98'],['#FFFFFF','#EFE6DC'],['#2C2A36','#55526A']];
 const FRS=['#FFFFFF','#E8456B','#3B2A26','#F7C948','#7FA8F5'];
 const STK=[['heart','#E8456B'],['star','#F7C948'],['spark','#FFFFFF'],['bow','#FF8FB1'],['cloud','#FFFFFF'],['crown','#F7C948'],['flower','#FFB3C7']];
@@ -510,19 +584,39 @@ const cardImg=(c,w=200)=>new Promise(res=>{const im=new Image();im.onload=()=>{c
 
 /* ---------- me & entrance ---------- */
 const NICKS=['별빛 수집가','딸기우유 한 잔','새벽 스밍러','포카 요정','밤양갱 팬','구름 위 응원봉','라떼 한 모금','토끼발 덕후','반짝이 스티커','첫눈 기다림'];
-const me={n:'',c:0,a:0,x:.5,y:.75,z:'hall',say:'',sayAt:0,card:null,song:null,pl:null,bn:null,show:null,likes:0,cfg:null};
+const me={ls:(()=>{try{return cleanLs(JSON.parse(localStorage.getItem('dl-ls')||'null'))}catch(e){return {...LS_DEF}}})(),n:'',c:0,a:0,x:.5,y:.75,z:'hall',say:'',sayAt:0,card:null,song:null,pl:null,bn:null,show:null,likes:0,cfg:null};
 let cafeName='루미',entered=false;
 const pickNick=()=>NICKS[Math.random()*NICKS.length|0];
 $('#eNick').value=pickNick();
 $('#eRand').onclick=()=>{$('#eNick').value=pickNick()};
-const accIcon=i=>`<svg viewBox="0 0 30 30"><circle cx="15" cy="17" r="8" fill="#F6D6BF"/>${i===1?'<path d="M7 14q8-9 16 0" fill="none" stroke="#E8657A" stroke-width="2.4"/><circle cx="9" cy="10" r="2.4" fill="#E8657A"/><circle cx="21" cy="10" r="2.4" fill="#E8657A"/>':i===2?'<path d="M15 9 9 5v8zM15 9l6-4v8z" fill="#FF8FB1"/><circle cx="15" cy="9" r="2" fill="#E8456B"/>':i===3?'<path d="M24 26 26 12" stroke="#CDB49A" stroke-width="2"/><circle cx="26" cy="9" r="4" fill="#FFA54D"/>':''}</svg>`;
-function drawEnter(){
+const accIcon=i=>`<svg viewBox="0 0 30 30"><circle cx="15" cy="17" r="8" fill="#F6D6BF"/>${i===1?'<path d="M7 14q8-9 16 0" fill="none" stroke="#E8657A" stroke-width="2.4"/><circle cx="9" cy="10" r="2.4" fill="#E8657A"/><circle cx="21" cy="10" r="2.4" fill="#E8657A"/>':i===2?'<path d="M15 9 9 5v8zM15 9l6-4v8z" fill="#FF8FB1"/><circle cx="15" cy="9" r="2" fill="#E8456B"/>':i===3?`<path d="M24 26 26 12" stroke="${LS_HC[me.ls.hc][1]}" stroke-width="2.4"/><circle cx="26" cy="9" r="5" fill="${me.ls.c}" stroke="#fff" stroke-width="1"/>`:''}</svg>`;
+function avatarSvg(){const c=COLORS[me.c]||COLORS[0],a=me.a;let acc='';
+  if(a===1)acc='<path d="M30 30a20 18 0 0 1 36 0" fill="none" stroke="#F06A8E" stroke-width="5" stroke-linecap="round"/><circle cx="31" cy="30" r="6" fill="#F06A8E"/><circle cx="65" cy="30" r="6" fill="#F06A8E"/>';
+  if(a===2)acc='<path d="M48 18l-12-7v14zM48 18l12-7v14z" fill="#F06A8E"/><circle cx="48" cy="18" r="3.5" fill="#FFC2D4"/>';
+  if(a===3){const l=me.ls,sh=LS_HC[l.hc][1];acc=`<circle cx="80" cy="44" r="16" fill="${l.c}" opacity=".35"/><rect x="77" y="52" width="5" height="30" rx="2.5" fill="${sh}" transform="rotate(14 80 66)"/><circle cx="80" cy="46" r="8" fill="${l.c}" stroke="#fff" stroke-width="2"/>`}
+  return `<svg viewBox="0 0 96 112" aria-hidden="true"><ellipse cx="48" cy="104" rx="26" ry="5" fill="rgba(0,0,0,.25)"/><path d="M28 102 34 62h28l6 40z" fill="${c}"/><circle cx="48" cy="40" r="20" fill="#F6E4D8"/><path d="M28 38a20 20 0 0 1 40 0c-6-6-14-8-20-8s-14 2-20 8z" fill="#9C7A66"/><circle cx="41" cy="43" r="2.2" fill="#3A2A2A"/><circle cx="55" cy="43" r="2.2" fill="#3A2A2A"/><ellipse cx="37" cy="49" rx="3.5" ry="2" fill="#FFB7C5" opacity=".8"/><ellipse cx="59" cy="49" rx="3.5" ry="2" fill="#FFB7C5" opacity=".8"/>${acc}</svg>`}
+function drawEnter(){if($('#eAv'))$('#eAv').innerHTML=avatarSvg();
   $('#eAccs').innerHTML=ACCS.map((v,i)=>`<button class="tile" data-v="${i}" aria-pressed="${i===me.a}">${accIcon(i)}${v}</button>`).join('');
+  $('#eLs').innerHTML=me.a===3?`<div class="lsrow">${lsSvg(me.ls)}<div>내 응원봉<small>${LS_SH[me.ls.sh]} · ${LS_HC[me.ls.hc][0]} 손잡이${me.ls.bl?' · 반짝반짝':''}</small></div><button type="button" id="eLsGo">꾸미기</button></div>`:'';if($('#eLsGo'))$('#eLsGo').onclick=openLs;
   $('#eColors').innerHTML=COLORS.map((v,i)=>`<button class="sw" data-v="${i}" aria-pressed="${i===me.c}" aria-label="옷 색 ${i+1}" style="background:${v}"></button>`).join('');
 }
 $('#eAccs').onclick=e=>{const b=e.target.closest('[data-v]');if(b){me.a=+b.dataset.v;drawEnter();rebuildMe()}};
 $('#eColors').onclick=e=>{const b=e.target.closest('[data-v]');if(b){me.c=+b.dataset.v;drawEnter();rebuildMe()}};
 drawEnter();
+let lsDraft=null;
+function drawLs(){const l=lsDraft;$('#lsPrev').innerHTML=lsSvg(l);$('#lsPrev').classList.toggle('bl',!!l.bl);
+  $('#lsC').innerHTML=LS_C.map(c=>`<button class="sw" data-c="${c}" aria-pressed="${c.toLowerCase()===l.c.toLowerCase()}" aria-label="빛 색 ${c}" style="background:${c}"></button>`).join('')+`<label class="sw custom" aria-pressed="${!LS_C.map(x=>x.toLowerCase()).includes(l.c.toLowerCase())}" title="직접 고르기"><input type="color" id="lsHx" value="${l.c}" aria-label="빛 색 직접 고르기"></label>`;
+  $('#lsHx').oninput=e=>{lsDraft.c=e.target.value;$('#lsPrev').innerHTML=lsSvg(lsDraft)};$('#lsHx').onchange=()=>drawLs();
+  $('#lsSh').innerHTML=LS_SH.map((n,i)=>`<button type="button" data-v="${i}" aria-pressed="${i===l.sh}">${n}</button>`).join('');
+  $('#lsHc').innerHTML=LS_HC.map(([n],i)=>`<button type="button" data-v="${i}" aria-pressed="${i===l.hc}">${n}</button>`).join('');
+  $('#lsBl').checked=!!l.bl}
+function openLs(){lsDraft={...me.ls};drawLs();$('#lsSheet').classList.add('open')}
+$('#lsC').onclick=e=>{const b=e.target.closest('[data-c]');if(b){lsDraft.c=b.dataset.c;drawLs()}};
+$('#lsSh').onclick=e=>{const b=e.target.closest('[data-v]');if(b){lsDraft.sh=+b.dataset.v;drawLs()}};
+$('#lsHc').onclick=e=>{const b=e.target.closest('[data-v]');if(b){lsDraft.hc=+b.dataset.v;drawLs()}};
+$('#lsBl').onchange=e=>{lsDraft.bl=e.target.checked?1:0;drawLs()};
+$('#lsSet').onclick=()=>{me.ls=cleanLs(lsDraft);me.a=3;try{localStorage.setItem('dl-ls',JSON.stringify(me.ls))}catch(e){}drawEnter();rebuildMe();if(entered)pushPresence();$('#lsSheet').classList.remove('open');toast('응원봉을 들었어요 ✨')};
+$('#bLs').onclick=openLs;
 /* ---------- lounge events: anyone in the lounge can make one ---------- */
 const EVENTS={cafe:{n:'생일카페',s:'생일에 모여서 같이 축하해요'},station:{n:'강남역 전광판',s:'광고 보고 전광판 광고를 같이 모아요'},truck:{n:'컴백 커피차',s:'준비 중이에요',soon:true}};
 const EV_KEYS=['cafe','station'];
@@ -904,7 +998,22 @@ async function paintBoard(){
 paintBanner();
 
 /* ---------- avatars ---------- */
-function avatarMesh(color,acc){
+let lsGlowTex=null;const lsGeo={};
+function lsHeadGeo(sh){if(lsGeo[sh])return lsGeo[sh];let geo;
+  if(sh===0)geo=new T.SphereGeometry(.15,24,18);
+  else if(sh===3)geo=new T.BoxGeometry(.24,.24,.24);
+  else{const s=new T.Shape();if(sh===1){s.moveTo(0,-.16);s.bezierCurveTo(-.24,-.02,-.17,.17,-.07,.14);s.bezierCurveTo(-.03,.13,0,.09,0,.06);s.bezierCurveTo(0,.09,.03,.13,.07,.14);s.bezierCurveTo(.17,.17,.24,-.02,0,-.16)}
+    else{for(let i=0;i<10;i++){const r=i%2?.075:.18,a=Math.PI/2+i*Math.PI/5;i?s.lineTo(r*Math.cos(a),r*Math.sin(a)):s.moveTo(r*Math.cos(a),r*Math.sin(a))}s.closePath()}
+    geo=new T.ExtrudeGeometry(s,{depth:.07,bevelEnabled:true,bevelThickness:.02,bevelSize:.015,bevelSegments:2});geo.center()}
+  return lsGeo[sh]=geo}
+function lightStick(l){l=cleanLs(l);const g=new T.Group(),hc=LS_HC[l.hc][1];
+  const h=cyl(.035,.04,.5,M(hc,{r:.35}),0,.25,0,g,12);const band=cyl(.045,.045,.06,new T.MeshStandardMaterial({color:l.c,emissive:l.c,emissiveIntensity:.6}),0,.46,0,g,12);
+  const head=new T.Mesh(lsHeadGeo(l.sh),new T.MeshStandardMaterial({color:l.c,emissive:l.c,emissiveIntensity:.18,roughness:.45}));head.position.y=.66;if(l.sh===3)head.rotation.y=Math.PI/4;g.add(head);
+  if(!lsGlowTex){const cv=document.createElement('canvas');cv.width=cv.height=128;const c=cv.getContext('2d'),gr=c.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(.35,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=gr;c.fillRect(0,0,128,128);lsGlowTex=new T.CanvasTexture(cv)}
+  const glow=new T.Sprite(new T.SpriteMaterial({map:lsGlowTex,color:l.c,blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:.28}));glow.scale.set(.95,.95,1);glow.position.y=.66;g.add(glow);
+  const pl=new T.PointLight(l.c,.45,2.2,2);pl.position.y=.66;g.add(pl);
+  g.userData={glow,bl:l.bl};return g}
+function avatarMesh(color,acc,ls){
   const g=new T.Group(),skin=M('#F6D6BF',{r:.6}),shirt=M(color,{r:.7});
   const body=cyl(.27,.36,.62,shirt,0,.36,0,g,24);
   [-.14,.14].forEach(x=>cyl(.09,.1,.12,M('#3B2A22'),x,.06,.02,g,12));
@@ -913,7 +1022,7 @@ function avatarMesh(color,acc){
   [-.14,.14].forEach(x=>{const e=new T.Mesh(new T.SphereGeometry(.045,10,10),M('#2A1C15',{r:.3}));e.position.set(x,1.04,.39);g.add(e);const ck=new T.Mesh(new T.CircleGeometry(.06,16),new T.MeshBasicMaterial({color:'#F3A5A0',transparent:true,opacity:.7}));ck.position.set(x*1.5,.95,.37);ck.rotation.y=x*1.6;g.add(ck)});
   if(acc===1){const band=new T.Mesh(new T.TorusGeometry(.43,.035,8,32,Math.PI),M('#E8657A'));band.position.set(0,1.08,-.02);band.rotation.y=Math.PI/2;g.add(band);[-.26,.26].forEach(x=>{const h=new T.Mesh(new T.SphereGeometry(.09,12,12),M('#E8657A'));h.position.set(x,1.5,0);g.add(h)})}
   if(acc===2){[-1,1].forEach(s=>{const w=new T.Mesh(new T.ConeGeometry(.12,.24,4),M('#FF8FB1'));w.rotation.z=s*Math.PI/2;w.position.set(.18+s*.13,1.44,.05);g.add(w)});const k=new T.Mesh(new T.SphereGeometry(.06,10,10),M('#E8456B'));k.position.set(.18,1.44,.08);g.add(k)}
-  if(acc===3){const st=cyl(.03,.03,.55,M('#CDB49A'),.42,.62,.12,g,8);st.rotation.z=-.4;const orb=new T.Mesh(new T.SphereGeometry(.13,16,16),new T.MeshBasicMaterial({color:color}));orb.position.set(.53,.9,.12);g.add(orb);const pl=new T.PointLight(color,.4,1.6,2);pl.position.copy(orb.position);g.add(pl)}
+  if(acc===3){const s2=lightStick(ls);s2.position.set(.36,.5,.16);s2.rotation.z=-.35;g.add(s2);g.userData.ls=s2}
   g.traverse(o=>{if(o.isMesh)o.castShadow=true});
   return g;
 }
@@ -923,8 +1032,8 @@ function updateAv(key,d,kind){
   if(!T)return;let v=avs.get(key);
   if(!v){const tag=document.createElement('div');tag.className='tag'+(kind==='me'?' me':'');tag.innerHTML='<div class="bub"></div><div class="nm"></div><div class="song"></div>';$('#tags').appendChild(tag);const[wx,wz]=toWorld(num(d.x,0,1,.5),num(d.y,0,1,.7));v={key,kind,tag,pos:new T.Vector3(wx,0,wz),look:'',ck:'',face:0};avs.set(key,v)}
   v.d=d;const[tx,tz]=toWorld(num(d.x,.02,.98,.5),num(d.y,.02,.98,.7));v.target=new T.Vector3(tx,0,tz);
-  const look=d.c+'|'+d.a;
-  if(look!==v.look){v.look=look;if(v.mesh)scene.remove(v.mesh);v.mesh=avatarMesh(COLORS[num(d.c,0,5,0)|0],num(d.a,0,3,0)|0);v.mesh.position.copy(v.pos);v.mesh.traverse(o=>o.userData.av=key);v.hp=headphones();v.mesh.add(v.hp);scene.add(v.mesh);v.ck=''}
+  const ls=cleanLs(d.ls),look=d.c+'|'+d.a+'|'+(num(d.a,0,3,0)===3?JSON.stringify(ls):'');
+  if(look!==v.look){v.look=look;if(v.mesh)scene.remove(v.mesh);v.mesh=avatarMesh(COLORS[num(d.c,0,5,0)|0],num(d.a,0,3,0)|0,ls);v.mesh.position.copy(v.pos);v.mesh.traverse(o=>o.userData.av=key);v.hp=headphones();v.mesh.add(v.hp);scene.add(v.mesh);v.ck=''}
   const card=clean(d.card),ck=card?JSON.stringify([card.id,card.t,card.s,card.bg,card.fr,card.bgc,card.st.length,card.ph.length]):'';
   if(ck!==v.ck){v.ck=ck;if(v.sprite){v.mesh.remove(v.sprite);v.sprite=null}
     if(card)cardImg(card,256).then(cv=>{if(!cv||v.ck!==ck)return;const tex=new T.CanvasTexture(cv);tex.encoding=T.sRGBEncoding;const sp=new T.Sprite(new T.SpriteMaterial({map:tex}));sp.scale.set(.46,.69,1);sp.position.set(0,2.05,0);sp.userData.av=key;v.sprite=sp;v.mesh.add(sp)})}
@@ -971,6 +1080,7 @@ function frame(){
     v.mesh.position.set(v.pos.x,st?.3+Math.sin(t*3.2+v.pos.x)*.012:moving?Math.abs(Math.sin(t*11))*.06:0,v.pos.z);
     let dr=v.face-v.mesh.rotation.y;dr=Math.atan2(Math.sin(dr),Math.cos(dr));v.mesh.rotation.y+=dr*Math.min(1,dt*10);
     if(v.sprite)v.sprite.position.y=2.05+Math.sin(t*2+v.pos.x)*.04;
+    {const L=v.mesh.userData.ls;if(L){const k=L.userData.bl;L.rotation.z=-.35+(k?Math.sin(t*4.2+v.pos.x)*.28:0);const gs=k?.9+Math.sin(t*8+v.pos.z)*.16:.95;L.userData.glow.scale.set(gs,gs,1)}}
   }
   for(const q of lps)q.rotation.y+=dt*2.2;
   const focus=entered&&mine?mine.pos:new T.Vector3(0,0,0);
@@ -1012,7 +1122,7 @@ const APP={appId:'deokjil-lounge-workshop-v1'};
 const hash=s=>{let h=5381;for(const ch of s)h=(h*33^ch.codePointAt(0))>>>0;return h.toString(36)};
 const lobbyPeers=new Map(),peers=new Map();
 let lobby=null,sendHere=null,room=null,sendP=null,sendLike=null,sendFund=null,sendBi=null;
-const presenceObj=()=>({n:me.n,c:me.c,a:me.a,x:+me.x.toFixed(3),y:+me.y.toFixed(3),z:me.z,say:me.say,sayAt:me.sayAt,card:me.card,song:me.song,pl:me.pl,bn:me.bn,show:me.show,likes:me.likes,cfg:me.cfg,sit:me.sit||null});
+const presenceObj=()=>({ls:me.a===3?me.ls:null,n:me.n,c:me.c,a:me.a,x:+me.x.toFixed(3),y:+me.y.toFixed(3),z:me.z,say:me.say,sayAt:me.sayAt,card:me.card,song:me.song,pl:me.pl,bn:me.bn,show:me.show,likes:me.likes,cfg:me.cfg,sit:me.sit||null});
 function sayHere(to){try{sendHere&&sendHere({cafe:entered?cafeName:'',cfg:entered&&me.cfg&&EV_KEYS.some(evOpen)?me.cfg:null},to)}catch(e){}}
 try{
   lobby=tJoin(APP,'lobby');const[s,g]=lobby.makeAction('here');sendHere=s;
@@ -1381,7 +1491,7 @@ function mergeFund(list){const have=new Set(fund.map(e=>e.u+'|'+e.d));let add=0;
   if(add){fund.sort((a,b)=>a.t-b.t);try{localStorage.setItem(fundKey(),JSON.stringify(fund.slice(-3000)))}catch(e){}paintLED();if($('#fund').classList.contains('open'))renderFund()}}
 const pct=()=>Math.min(100,fund.length*.1);
 const fmtPct=v=>(v>=100?'100':v.toFixed(1))+'%';
-function renderFund(){
+function renderFund(){{const p=pct(),l=$('#fundLab');if(l)l.textContent=p>=100?'전광판 광고가 걸려요! 함께 채워 줘서 고마워요':'전광판 광고가 걸리기까지 '+fmtPct(Math.max(0,100-p))+'만 더 채우면 돼요!'}
   const p=pct(),t0=today(),mineN=fund.filter(e=>e.u===uid).length,done=fund.some(e=>e.u===uid&&e.d===t0),fans=new Set(fund.map(e=>e.u)).size,td=fund.filter(e=>e.d===t0).length;
   $('#fundTitle').textContent=cafeName+' '+THEMES[stTheme().k][0]+' 전광판 광고';
   $('#fundPct').textContent=fmtPct(p);$('#fundCnt').textContent=`${Math.min(fund.length,1000).toLocaleString()} / 1,000회`;$('#fundBar').style.width=p>0?`max(12px,${p}%)`:'0';
@@ -1424,7 +1534,7 @@ function renderCafes(){
   for(const v of lobbyPeers.values()){const c=v.cafe;if(!c)continue;const k=c.toLowerCase();const e=m.get(k)||{name:c,n:0};e.n++;m.set(k,e)}
   if(!m.has('루미'))m.set('루미',{name:'루미',n:0,ex:true});
   const cur=$('#eCafe').value.trim().toLowerCase(),box=$('#eList');box.textContent='';
-  [...m.values()].sort((a,b)=>b.n-a.n).slice(0,30).forEach(e=>{const b=document.createElement('button');b.type='button';b.className='cafe';b.setAttribute('aria-pressed',e.name.toLowerCase()===cur);const t=document.createElement('b');t.textContent=e.name;const n=document.createElement('span');if(e.n){n.className='live';n.textContent=e.n+'명 있어요'}else n.textContent=e.ex?'예시 라운지 · 비어 있어요':'비어 있어요';b.append(t,n);b.onclick=()=>{$('#eCafe').value=e.name;renderCafes();drawSpaces()};box.append(b)});
+  [...m.values()].sort((a,b)=>b.n-a.n).slice(0,30).forEach(e=>{const b=document.createElement('button');b.type='button';b.className='cafe';b.setAttribute('aria-pressed',e.name.toLowerCase()===cur);const ci=document.createElement('i');ci.className='ci';ci.textContent=[...e.name][0]||'?';const t=document.createElement('b');t.textContent=e.name;const n=document.createElement('span');if(e.n){n.className='live';n.textContent=e.n+'명 있어요'}else n.textContent=e.ex?'예시 라운지 · 비어 있어요':'비어 있어요';b.append(ci,t,n);b.onclick=()=>{$('#eCafe').value=e.name;renderCafes();drawSpaces()};box.append(b)});
 }
 $('#eCafe').addEventListener('input',renderCafes);
 renderCafes();drawSpaces();
