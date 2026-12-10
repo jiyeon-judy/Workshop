@@ -318,7 +318,7 @@ input[type=range]{accent-color:var(--acc);width:120px}
   <button id="bPlaces" aria-expanded="false">장소 이동</button>
   <button id="bMake">포꾸하기</button>
   <button id="bBinder">바인더</button>
-  <button id="bSong" hidden>플레이리스트 · 곡</button>
+  <button id="bSong" hidden>플레이리스트</button>
   <button id="bStand" hidden>일어나기</button>
   <button id="bChat" aria-expanded="false">채팅<span class="dot" id="chatDot" hidden></span></button>
   <form id="chat"><input id="say" maxlength="40" placeholder="한마디" autocomplete="off" aria-label="한마디 남기기"></form>
@@ -513,14 +513,15 @@ input[type=range]{accent-color:var(--acc);width:120px}
 </div></div>
 
 <div class="sheet" id="song"><div class="panel">
-  <h2>감상실 플레이리스트</h2>
+  <h2>감상실 플레이리스트 걸기</h2>
   <div class="en">OFFICIAL PLAYLIST</div>
-  <div class="ai" style="margin-bottom:18px"><span class="lab">이 감상실에 걸린 공식 유튜브 플레이리스트</span><div id="plNow" class="help" style="margin:0 0 10px;font-size:14px;color:var(--ink)"></div>
-  <a class="ghost" id="plOpen" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">유튜브에서 열기</a>
+  <div><div id="plCur"><div id="plNow" class="help" style="margin:0 0 10px;font-size:14px;color:var(--ink)"></div>
+  <a class="ghost" id="plOpen" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">유튜브에서 열기</a></div>
   <label class="lab" for="plT">플레이리스트 이름</label><input class="fld" id="plT" maxlength="30" placeholder="예: 루미 공식 MV 모음">
   <label class="lab" for="plU">유튜브 플레이리스트 링크</label><input class="fld" id="plU" maxlength="200" placeholder="https://www.youtube.com/playlist?list=…">
-  <div class="btnrow"><button class="ghost" id="plSet">이 방에 걸기</button></div>
-  <div class="help">공식 채널 플레이리스트만 걸어 주세요. 건 사람의 재생 위치에 맞춰 방 안 모두가 같은 곡을 같이 들어요.</div></div>
+  <div class="help">공식 채널 플레이리스트만 걸어 주세요. 건 사람의 재생 위치에 맞춰 방 안 모두가 같은 곡을 같이 들어요.</div>
+  <div class="btnrow" style="margin-top:18px"><button class="primary" id="plSet" style="margin-top:0">이 방에 걸기</button><button class="ghost" data-close>닫기</button></div></div>
+  <div hidden>
   <h2 style="font-size:22px">지금 듣는 곡</h2>
   <div class="en">NOW PLAYING</div>
   <p>곡은 여기서 틀지 않아요. 공식 음원 앱 링크를 공유하면 다른 팬이 눌러서 같이 들어요.</p>
@@ -529,6 +530,7 @@ input[type=range]{accent-color:var(--acc);width:120px}
   <div class="btnrow"><button class="primary" id="sSet">공유하기</button><button class="ghost" id="sClr">그만 듣기</button><button class="ghost" data-close>닫기</button></div>
   <span class="lab" style="margin-top:22px">이 방에서 듣는 곡</span>
   <ul class="songs" id="songList"></ul>
+  </div>
 </div></div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -1284,7 +1286,7 @@ function paintScreen(){
   screenTex.needsUpdate=true;
 }
 function renderPl(){
-  const p=curPl,a=$('#plOpen');$('#plNow').textContent=p?`▶ ${p.t||'공식 플레이리스트'} · ${p.by||'팬'}님이 걸었어요`:'아직 걸린 플레이리스트가 없어요.';
+  const p=curPl,a=$('#plOpen');$('#plCur').hidden=!p;$('#plNow').textContent=p?`▶ ${p.t||'공식 플레이리스트'} · ${p.by||'팬'}님이 걸었어요`:'아직 걸린 플레이리스트가 없어요.';
   if(p){a.href=p.u;a.style.display='flex'}else{a.removeAttribute('href');a.style.display='none'}
 }
 function refreshPl(){const p=pickPl();curPl=p;const k=p?p.u+p.t+p.at:'';if(k!==refreshPl.k){refreshPl.k=k;paintScreen();if($('#song').classList.contains('open'))renderPl()}applyTv()}
