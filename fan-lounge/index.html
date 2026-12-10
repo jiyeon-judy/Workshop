@@ -415,6 +415,10 @@ input[type=checkbox]{accent-color:var(--acc)}
 .dock .bbchip button{min-height:30px;height:30px;padding:0 10px;font-size:12.5px;background:rgba(255,255,255,.8);color:var(--soft)}
 .dock .bbchip #bbDel{width:30px;padding:0;border-radius:50%}
 .dock input:focus{outline:none}
+.places .pmake{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border-radius:var(--r-m);border:1.5px dashed rgba(255,92,141,.55)!important;background:rgba(255,236,242,.6)}
+.places .pmake b{color:var(--acc);font-size:14.5px}
+.places .ptext{display:block;justify-content:center;background:none!important;border:0!important;box-shadow:none;padding:8px 4px 2px;text-align:center;font-size:13px;font-weight:600;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+.places .ptext:hover{color:var(--acc)}
 </style>
 </head>
 <body>
@@ -449,13 +453,14 @@ input[type=checkbox]{accent-color:var(--acc)}
   <form class="chatform" id="chatF"><input id="chatIn" maxlength="80" placeholder="메시지 보내기" autocomplete="off" aria-label="채팅 메시지"><button type="submit">보내기</button></form>
 </aside>
 <div class="places panel" id="places">
+  <button class="pmake" id="bMakeSp"><b>＋ 장소 만들기</b><small>생일카페 · 전광판 · 커피차</small></button>
   <div class="plab">라운지</div>
   <button data-z="hall" aria-pressed="true"><span>전시장<br><small>포카 존 · 팬들이 자랑한 포카</small></span></button>
   <button data-z="music" aria-pressed="false"><span>컴백 앨범 듣기<br><small>레코드 라운지 · 소파에서 같이 듣기</small></span></button>
   <div class="plab" id="pEvLab" hidden>이벤트</div>
   <button data-z="cafe" aria-pressed="false" hidden><span>생일카페<br><small>생일에 모여서 같이 축하해요</small></span></button>
   <button data-z="station" aria-pressed="false" hidden><span>강남역 전광판<br><small>광고 보고 전광판 광고 모으기</small></span></button>
-  <div class="prow"><button id="bMakeSp"><span>＋ 장소 만들기<br><small>생일카페 · 전광판 · 커피차</small></span></button><button id="bOther"><span>다른 라운지<br><small>목록으로</small></span></button></div>
+  <button class="ptext" id="bOther">다른 라운지로 가기 →</button>
 </div>
 <div class="sheet" id="vids"><div class="panel">
   <button class="xbtn" data-close aria-label="닫기">✕</button>
@@ -774,9 +779,11 @@ function mergeYt(a,b){a=cleanYt(a);b=cleanYt(b);const ch=a.ch&&b.ch?(b.ch.at<a.c
 function cleanCfg(c){if(!c||typeof c!=='object'||!c.ev||typeof c.ev!=='object')return null;const yt=cleanYt(c.yt);const ev={};for(const k of EV_KEYS){const e=c.ev[k];if(!e||typeof e!=='object'||!(+e.at>0))continue;if(k==='cafe'&&!okBd(e.bd))continue;ev[k]={by:String(e.by||'').slice(0,10),at:+e.at};if(k==='cafe')ev[k].bd=e.bd;if(k==='station'){ev[k].th=THEMES[e.th]?e.th:'bday';ev[k].msg=String(e.msg||'').trim().slice(0,20)}}return {ev,yt}}
 function mergeCfg(a,b){const ev={};for(const k of EV_KEYS){const x=a?.ev?.[k],y=b?.ev?.[k];const w=x&&y?(y.at<x.at?y:x):x||y;if(w)ev[k]=w}return {ev,yt:mergeYt(a?.yt,b?.yt)}}
 const sameCfg=(a,b)=>EV_KEYS.every(k=>JSON.stringify(a?.ev?.[k]||null)===JSON.stringify(b?.ev?.[k]||null))&&JSON.stringify(cleanYt(a?.yt))===JSON.stringify(cleanYt(b?.yt));
-const isExample=name=>ckey(name)==='루미';
+const isExample=name=>!!EXAMPLES[ckey(name)];
 const EXAMPLE={ev:{cafe:{by:'',at:1,bd:'12-12'},station:{by:'',at:1,th:'bday',msg:'HAPPY LUMI DAY'}}};
-function knownCfg(name){const k=ckey(name);let best=cleanCfg(cfgMap[k])||{ev:{}};if(isExample(name))best=mergeCfg(best,EXAMPLE);for(const v of (typeof lobbyPeers!=='undefined'?lobbyPeers.values():[])){if(ckey(v.cafe)!==k)continue;const c=cleanCfg(v.cfg);if(c)best=mergeCfg(best,c)}return best}
+const BB_V=[['AAbokV76tkU','FANTASTIC BABY'],['2ips2mM7Zqw','뱅뱅뱅 (BANG BANG BANG)'],['eN5mG_yMDiM','봄여름가을겨울 (Still Life)'],['1CTced9CMMk','LOSER'],['TKD03uPVD-Q','BAE BAE'],['iIPH8LFYFRk','에라 모르겠다 (FXXK IT)'],['MzCbEdtNbJ0','HARU HARU (하루하루)'],['VWqxvBQKwKQ','꽃 길 (Flower Road)']];
+const EXAMPLES={'루미':EXAMPLE,'빅뱅':{ev:{station:{by:'',at:1,th:'cheer',msg:'BIGBANG'}},yt:{ch:{u:'https://www.youtube.com/@BIGBANG',by:'',at:1},v:BB_V.map(([id,t],i)=>({id,t,by:'',at:i+1}))}}};
+function knownCfg(name){const k=ckey(name);let best=cleanCfg(cfgMap[k])||{ev:{}};if(EXAMPLES[k])best=mergeCfg(best,cleanCfg(EXAMPLES[k]));for(const v of (typeof lobbyPeers!=='undefined'?lobbyPeers.values():[])){if(ckey(v.cafe)!==k)continue;const c=cleanCfg(v.cfg);if(c)best=mergeCfg(best,c)}return best}
 function storeCfg(name,c){cfgMap[ckey(name)]=c;try{localStorage.setItem('dl-cfg2',JSON.stringify(cfgMap))}catch(e){}}
 const evOpen=k=>!!me.cfg?.ev?.[k];
 function dday(bd){if(!okBd(bd))return null;const n0=new Date(),t0=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate());const[m,d]=bd.split('-').map(Number);let b=new Date(t0.getFullYear(),m-1,d);if(b<t0)b=new Date(t0.getFullYear()+1,m-1,d);const n=Math.round((b-t0)/864e5);return {n,label:n?'D-'+n:'D-DAY',md:m+'월 '+d+'일'}}
@@ -1279,7 +1286,7 @@ function botStep(){
     if(!allowed.includes(b.z))b.z='hall';
     if(b.z!==me.z){dropAv(b.k);return}
     if(Math.random()<.4||!avs.has(b.k)){for(let k=0;k<5;k++){const p=new T.Vector3((Math.random()-.5)*ROOM.w*.8,0,(Math.random()-.5)*ROOM.d*.7);collide(p);if(!mine||p.distanceTo(mine.pos)>2.2||k===4){[b.x,b.y]=toNorm(p.x,p.z);break}}}
-    if(Math.random()<.22){b.say=b.lines[Math.random()*b.lines.length|0];b.sayAt=Date.now();if(Math.random()<.4)addChat({t:b.say,n:b.n,z:b.z,bot:true,at:Date.now()})}updateAv(b.k,b,'bot')});
+    if(Math.random()<.22){const ls=ckey(cafeName)==='루미'?b.lines:[...b.lines.filter(x=>!x.includes('루미')),'영상 존 같이 보자','오늘 '+cafeName+' 라운지 사람 많다'];b.say=ls[Math.random()*ls.length|0];b.sayAt=Date.now();if(Math.random()<.4)addChat({t:b.say,n:b.n,z:b.z,bot:true,at:Date.now()})}updateAv(b.k,ckey(cafeName)==='루미'?b:{...b,card:b.card&&{...b.card,t:cafeName.slice(0,14),s:''}},'bot')});
 }
 function setPlaceText(){
   {const d=evOpen('cafe')?dday(me.cfg.ev.cafe.bd):null;$('#pName').textContent=cafeName+({hall:' 라운지',music:' 라운지 · 앨범 듣기',cafe:' 생일카페'+(d?' · '+d.label:''),station:' · 강남역 전광판'}[me.z]||'');$('#pSub').textContent=me.z==='cafe'&&d?(d.n?`${d.md} ${cafeName} 생일까지 ${d.n}일 남았어요`:`오늘은 ${cafeName} 생일이에요 🎂`):zones[me.z]?.sub||''}
@@ -1635,7 +1642,7 @@ function shows(){
   const out=[];if(me.show)out.push({k:'me',n:me.n,c:clean(me.show),likes:me.likes||0,at:me.show.at,mine:true});
   for(const[id,{d}]of peers){const c=d.show&&clean(d.show);if(c)out.push({k:id,n:String(d.n||'팬').slice(0,10),c,likes:num(d.likes,0,99999,0)|0,at:+d.show.at||0})}
   out.sort((a,b)=>b.at-a.at);
-  if(out.length<3)SAMPLE.slice(0,3-out.length).forEach((c,i)=>out.push({k:'ex'+i,n:c.by&&c.by!=='예시'?c.by:'루미 팬',c,likes:[12,7,4][i],ex:true}));
+  if(out.length<3)SAMPLE.slice(0,3-out.length).forEach((c,i)=>out.push({k:'ex'+i,n:c.by&&c.by!=='예시'?c.by:cafeName+' 팬',c:ckey(cafeName)==='루미'?c:{...c,t:cafeName.slice(0,14),s:''},likes:[12,7,4][i],ex:true}));
   return out;
 }
 let bdT=0,bdKey='';
@@ -1704,7 +1711,7 @@ $('#adClaim').onclick=()=>{if(!adDone)return;endAd();const e={u:uid,d:today(),n:
 function renderCafes(){
   const m=new Map();
   for(const v of lobbyPeers.values()){const c=v.cafe;if(!c)continue;const k=c.toLowerCase();const e=m.get(k)||{name:c,n:0};e.n++;m.set(k,e)}
-  if(!m.has('루미'))m.set('루미',{name:'루미',n:0,ex:true});
+  for(const n of ['루미','빅뱅'])if(!m.has(n))m.set(n,{name:n,n:0,ex:true});
   const cur=$('#eCafe').value.trim().toLowerCase(),box=$('#eList');box.textContent='';
   [...m.values()].sort((a,b)=>b.n-a.n).slice(0,30).forEach(e=>{const b=document.createElement('button');b.type='button';b.className='cafe';b.setAttribute('aria-pressed',e.name.toLowerCase()===cur);const ci=document.createElement('i');ci.className='ci';ci.textContent=[...e.name][0]||'?';const t=document.createElement('b');t.textContent=e.name;const n=document.createElement('span');if(e.n){n.className='live';n.textContent=e.n+'명 있어요'}else n.textContent=e.ex?'예시 라운지 · 비어 있어요':'비어 있어요';b.append(ci,t,n);b.onclick=()=>{$('#eCafe').value=e.name;renderCafes();drawSpaces()};box.append(b)});
 }
