@@ -873,7 +873,7 @@ $('#eGo').onclick=()=>{
 /* ---------- 3D world ---------- */
 const T=window.THREE;
 const BASE={w:14,d:11},ROOM={w:22,d:17};
-let standTex=null,standMesh=null,standImg=null,standBy='';
+const STN=2,stands=Array.from({length:STN},()=>({tex:null,mesh:null,img:null,by:''}));let standCur=0;
 let hallFrames=[],hallStands=[],hallSignTex,hallHits=[],ddayTex,boardMesh,seatHits=[],stationHits=[],ledTex,lps=[],bannerMesh,giftMeshes=[],giftTex={},screenTex,screenMesh,curPl=null,renderer,scene,camera,floorMeshes=[],zones={},clock,lp,bannerTex,boardTex;
 const avs=new Map();
 if(!T){$('#loading').textContent='3D를 불러오지 못했어요. 새로고침해 주세요.'}else{
@@ -1115,10 +1115,10 @@ function decoCafe(z){const g=z.g,O=z.obst,top=M('#FFFFFF',{r:.4}),leg=M('#F3B8C8
   [[-7.4,5.4],[-2.6,6.4],[2.6,6.4],[7.6,4.6]].forEach(([x,q])=>{roundTable(g,x,q,top,leg,stool);O.push([x,q,1.35]);cyl(.06,.05,.18,M('#FFFFFF'),x+.2,.9,q,g,12);const f=new T.Mesh(new T.SphereGeometry(.12,12,10),M('#FF8FB1'));f.position.set(x-.2,.95,q+.1);g.add(f)});
   {const x=-8.8,q=1.2,cols=['#FFC2D4','#FFFFFF','#F7A9C0','#FFE3EC'];for(let i=0;i<=26;i++){const a=Math.PI*i/26,b=new T.Mesh(new T.SphereGeometry(.26+((i*7)%3)*.05,14,10),M(cols[i%4],{r:.4}));b.position.set(x,.2+Math.sin(a)*2.6,q+Math.cos(a)*1.8);b.castShadow=true;g.add(b)}
     box(.2,.12,4,M('#FFFFFF'),x,.06,q,g);const tex=canvasTex(512,128,(c,w,h)=>{c.fillStyle='#E8657A';c.font='800 64px Pretendard,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('PHOTO ZONE',w/2,h/2)});const sg=new T.Mesh(new T.PlaneGeometry(2,.5),new T.MeshBasicMaterial({map:tex,transparent:true}));sg.position.set(x+.2,3.15,q);sg.rotation.y=Math.PI/2;g.add(sg);O.push([x,q-1.6,.5],[x,q+1.6,.5])}
-  {const x=-8.15,q=1.2,tex=canvasTex(320,768,()=>{});standTex=tex;
+  [-1.05,3.45].forEach((q,i)=>{const x=-8.45,tex=canvasTex(320,768,()=>{});stands[i].tex=tex;
     cyl(.42,.46,.08,M('#FFFFFF'),x,.04,q,g,32);
-    const m=new T.Mesh(new T.PlaneGeometry(.95,2.28),new T.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.05,side:T.DoubleSide}));m.position.set(x,1.2,q);m.rotation.y=Math.PI/2;m.userData.standee=true;g.add(m);standMesh=m;
-    O.push([x,q,.5])}
+    const m=new T.Mesh(new T.PlaneGeometry(.95,2.28),new T.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.05,side:T.DoubleSide}));m.position.set(x,1.2,q);m.rotation.y=Math.PI/2;m.userData.standee=i+1;g.add(m);stands[i].mesh=m;
+    O.push([x,q,.5])});
   [[9.6,7.2],[-9.8,7.4]].forEach(([x,q])=>{['#FFB3C7','#FFFFFF','#F7C948','#C9C2FF'].forEach((c,i)=>{const b=new T.Mesh(new T.SphereGeometry(.34,16,12),M(c,{r:.3}));b.position.set(x+(i%2?.3:-.3),2.2+i*.42,q+(i>1?.25:-.2));g.add(b);const s2=new T.Mesh(new T.CylinderGeometry(.005,.005,2.2,4),M('#ddd'));s2.position.set(x,1.1,q);g.add(s2)});cyl(.12,.15,.12,M('#E8657A'),x,.06,q,g,12);O.push([x,q,.5])});
   [[-9.8,-6.6],[9.8,-1.2]].forEach(([x,q])=>{plant(g,x,q,false);O.push([x,q,.55])});
   [[-5,1.5],[5,1.5],[0,5]].forEach(([x,q])=>pendant(g,x,q,'#FFFFFF'));
@@ -1202,13 +1202,14 @@ async function paintHall(){
   hallStands.forEach((tex,i)=>{const c=tex.image.getContext('2d'),w=256,h=384,gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,i?'#C9C2FF':'#FFC2D4');gr.addColorStop(1,i?'#F1EEFF':'#FFF1F5');c.fillStyle=gr;c.fillRect(0,0,w,h);c.textAlign='center';c.textBaseline='middle';c.fillStyle='rgba(255,255,255,.92)';c.font='900 130px Pretendard,sans-serif';c.fillText([...cafeName][0]||'★',w/2,h/2-34);c.fillStyle='#5A3A48';c.font='800 28px Pretendard,sans-serif';c.fillText(cafeName.slice(0,10),w/2,h-92,230);c.font='700 15px Pretendard,sans-serif';c.fillText(i?'COMEBACK · NOW PLAYING':'PHOTOCARD ZONE',w/2,h-60);tex.needsUpdate=true});
   if(hallSignTex){const c=hallSignTex.image.getContext('2d');c.clearRect(0,0,1024,256);c.textAlign='center';c.textBaseline='middle';c.fillStyle='#3B2A33';c.font='900 88px Pretendard,sans-serif';c.fillText(cafeName.slice(0,14)+' LOUNGE',512,104,980);c.fillStyle='#E58FA8';c.font='700 32px Pretendard,sans-serif';c.fillText('PHOTOCARD EXHIBITION · 포카 전시장',512,196);hallSignTex.needsUpdate=true}
 }
-function paintStand(){if(!standTex)return;const c=standTex.image.getContext('2d'),w=320,h=768;c.clearRect(0,0,w,h);
+function paintStand(){for(let i=0;i<STN;i++)paintStand1(i)}
+function paintStand1(i){const S=stands[i],standImg=S.img;if(!S.tex)return;const c=S.tex.image.getContext('2d'),w=320,h=768;c.clearRect(0,0,w,h);
   const rr=()=>{c.beginPath();c.roundRect?c.roundRect(10,10,w-20,h-20,26):c.rect(10,10,w-20,h-20)};
   if(standImg){c.save();rr();c.clip();const im=standImg,r=Math.max((w-20)/im.width,(h-20)/im.height);c.drawImage(im,(w-im.width*r)/2,(h-im.height*r)/2,im.width*r,im.height*r);c.restore();c.lineWidth=10;c.strokeStyle='#FFFFFF';rr();c.stroke()}
   else{c.beginPath();c.moveTo(w*.5,20);c.bezierCurveTo(w*.86,20,w*.86,210,w*.62,250);c.lineTo(w*.95,320);c.lineTo(w*.92,h-20);c.lineTo(w*.08,h-20);c.lineTo(w*.05,320);c.lineTo(w*.38,250);c.bezierCurveTo(w*.14,210,w*.14,20,w*.5,20);c.closePath();
     const gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#FFB7CD');gr.addColorStop(1,'#B9A2FF');c.fillStyle=gr;c.fill();c.lineWidth=10;c.strokeStyle='#FFFFFF';c.stroke();
     c.fillStyle='#FFFFFF';c.textAlign='center';c.font='900 54px Pretendard,sans-serif';c.fillText(cafeName.slice(0,6),w/2,h*.6,w-60);c.font='700 24px Pretendard,sans-serif';c.fillText('눌러서 사진 올리기',w/2,h*.6+50,w-40)}
-  standTex.needsUpdate=true}
+  S.tex.needsUpdate=true}
 function paintDday(){
   if(!ddayTex)return;const c=ddayTex.image.getContext('2d'),w=512,h=640,d=evOpen('cafe')?dday(me.cfg.ev.cafe.bd):null;
   c.fillStyle='#2F3A33';c.fillRect(0,0,w,h);c.strokeStyle='#C9A45C';c.lineWidth=14;c.strokeRect(7,7,w-14,h-14);
@@ -1290,8 +1291,8 @@ gl.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x;
 gl.addEventListener('pointerup',e=>{
   if(!down)return;const moved=down.moved;down=null;if(moved||!entered||!T)return;
   const r=gl.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);
-  const hits=ray.intersectObjects([...[...avs.values()].map(v=>v.mesh),zones[me.z].floor,...(me.z==='music'&&screenMesh?[screenMesh,...seatHits]:[]),...(me.z==='cafe'?[bannerMesh,boardMesh,standMesh,...giftMeshes].filter(Boolean):[]),...(me.z==='station'?stationHits:[]),...(me.z==='hall'?hallHits:[])],true);
-  for(const h of hits){if(h.object.userData.seat){sitAt(h.object.userData.seat);return}if(h.object.userData.standee){openStand();return}if(h.object.userData.vids){openVids(h.object.userData.vids-1);return}if(h.object.userData.banner){openBanner();return}if(h.object.userData.board){openShow();return}if(h.object.userData.fund){openFund();return}if(h.object.userData.gift){openGifts();return}if(h.object.userData.screen){if(curPl){const t=$('#tv');t.classList.remove('min');t.dataset.open='1';$('#tvMin').textContent='접기'}else openSongs();return}const k=h.object.userData.av;if(k&&k!=='me'){openPeer(k);return}if(k==='me'){openBinder();return}if(h.object===zones[me.z].floor){setMyTarget(h.point.x,h.point.z);return}}
+  const hits=ray.intersectObjects([...[...avs.values()].map(v=>v.mesh),zones[me.z].floor,...(me.z==='music'&&screenMesh?[screenMesh,...seatHits]:[]),...(me.z==='cafe'?[bannerMesh,boardMesh,...stands.map(x=>x.mesh),...giftMeshes].filter(Boolean):[]),...(me.z==='station'?stationHits:[]),...(me.z==='hall'?hallHits:[])],true);
+  for(const h of hits){if(h.object.userData.seat){sitAt(h.object.userData.seat);return}if(h.object.userData.standee){openStand(h.object.userData.standee-1);return}if(h.object.userData.vids){openVids(h.object.userData.vids-1);return}if(h.object.userData.banner){openBanner();return}if(h.object.userData.board){openShow();return}if(h.object.userData.fund){openFund();return}if(h.object.userData.gift){openGifts();return}if(h.object.userData.screen){if(curPl){const t=$('#tv');t.classList.remove('min');t.dataset.open='1';$('#tvMin').textContent='접기'}else openSongs();return}const k=h.object.userData.av;if(k&&k!=='me'){openPeer(k);return}if(k==='me'){openBinder();return}if(h.object===zones[me.z].floor){setMyTarget(h.point.x,h.point.z);return}}
 });
 gl.addEventListener('pointermove',e=>{if(down||!entered||!T||me.z!=='music'||e.pointerType!=='mouse')return;const r=gl.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);gl.style.cursor=ray.intersectObjects(seatHits,false).length?'pointer':''});
 gl.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(4.5,Math.min(16,dist+e.deltaY*.01))},{passive:false});
@@ -1374,10 +1375,10 @@ function joinRoom(){
     const[sc2,gc2]=room.makeAction('ch');sendChat=sc2;
     gc2((d,id)=>{if(!d||typeof d!=='object')return;const t=String(d.t||'').trim().slice(0,80);if(!t)return;addChat({t,n:String(d.n||peers.get(id)?.d?.n||'팬').slice(0,12),z:ZN[d.z]?d.z:'hall',at:Date.now()})});
     const[sbi,gbi]=room.makeAction('bi');sendBi=sbi;
-    gbi(d=>{if(d&&d.st){const by=String(d.by||'').slice(0,10);if(d.d==='')setStandImg('',by,false);else if(okImg(d.d))setStandImg(d.d,by,false);return}if(!d||!okId(d.id)||!okImg(d.d)||bnImgs[d.id])return;bnImgs[d.id]=d.d;loadBnImg(d.id)});
+    gbi(d=>{if(d&&d.st){const by=String(d.by||'').slice(0,10),i=d.st===2?1:0;if(d.d==='')setStandImg(i,'',by,false);else if(okImg(d.d))setStandImg(i,d.d,by,false);return}if(!d||!okId(d.id)||!okImg(d.d)||bnImgs[d.id])return;bnImgs[d.id]=d.d;loadBnImg(d.id)});
     const[sf,gf]=room.makeAction('fd');sendFund=sf;
     gf((d,id)=>{if(Array.isArray(d))mergeFund(d)});
-    room.onPeerJoin(id=>{try{if(standImg&&sendBi)sendBi({st:1,d:standImg.src,by:standBy},id);s(presenceObj(),id);if(fund.length)sf(fund.slice(-1500),id);sendBnImgs(curBn,id)}catch(e){}});
+    room.onPeerJoin(id=>{try{if(sendBi)stands.forEach((S,i)=>{if(S.img)sendBi({st:i+1,d:S.img.src,by:S.by},id)});s(presenceObj(),id);if(fund.length)sf(fund.slice(-1500),id);sendBnImgs(curBn,id)}catch(e){}});
     room.onPeerLeave(id=>{peers.delete(id);syncPeers()});
     pushPresence();
   }catch(e){console.warn('room',e);room=null}
@@ -1790,7 +1791,7 @@ $('#eCafe').addEventListener('input',renderCafes);
 renderCafes();drawSpaces();
 $('#bOther').onclick=async()=>{
   $('#places').classList.remove('open');$('#bPlaces').setAttribute('aria-expanded',false);
-  try{room?.leave()}catch(e){}standImg=null;standBy='';paintStand();room=null;sendP=null;sendLike=null;sendFund=null;sendChat=null;sendBi=null;chatLog=[];toggleChat(false);standUp(true);peers.clear();me.bn=null;me.cfg=null;drawSpaces();
+  try{room?.leave()}catch(e){}stands.forEach(S=>{S.img=null;S.by=''});paintStand();room=null;sendP=null;sendLike=null;sendFund=null;sendChat=null;sendBi=null;chatLog=[];toggleChat(false);standUp(true);peers.clear();me.bn=null;me.cfg=null;drawSpaces();
   for(const k of [...avs.keys()])if(k!=='me')dropAv(k);
   if(me.z!=='hall')setZone('hall');
   entered=false;sayHere();['#place','#hint','#dock'].forEach(s=>$(s).hidden=true);
@@ -1855,15 +1856,17 @@ function emote(k){if(!entered)return;me.emo={k,at:Date.now()};pushPresence();upd
 $('#bWave').onclick=()=>{emote('w');toast('손 흔들어 인사했어요 👋')};
 $('#bCheer').onclick=()=>emote('c');
 setInterval(()=>{$('#bCheer').hidden=!(entered&&me.a===3)},500);
-function setStandImg(d,by,mine){if(!d){const had=!!standImg;standImg=null;standBy='';paintStand();if(!mine&&by&&had)toast(by+'님이 등신대를 처음 모양으로 돌렸어요');return}
-  if(standImg&&standImg.src===d)return;const im=new Image();im.onload=()=>{standImg=im;standBy=by;paintStand();if(!mine&&by)toast(by+'님이 포토존 등신대 사진을 바꿨어요')};im.src=d}
-function openStand(){$('#standNote').textContent=standImg?(standBy?standBy+'님이 올린 사진이에요. ':'')+'새 사진을 올리면 바뀌어요.':'등신대에 넣을 사진을 올리면 이 라운지 팬 모두에게 보여요.';$('#stand').classList.add('open')}
+function setStandImg(i,d,by,mine){const S=stands[i];if(!d){const had=!!S.img;S.img=null;S.by='';paintStand1(i);if(!mine&&by&&had)toast(by+'님이 등신대를 처음 모양으로 돌렸어요');return}
+  if(S.img&&S.img.src===d)return;const im=new Image();im.onload=()=>{S.img=im;S.by=by;paintStand1(i);if(!mine&&by)toast(by+'님이 포토존 등신대 사진을 바꿨어요')};im.src=d}
+function openStand(i){standCur=i;const S=stands[i],n=stands.filter(x=>x.img).length;
+  $('#standNote').textContent=S.img?(S.by?S.by+'님이 올린 사진이에요. ':'')+'새 사진을 올리면 바뀌어요.':`등신대는 2개까지 세울 수 있어요(지금 ${n}/2). 사진을 올리면 이 라운지 팬 모두에게 보여요.`;
+  $('#standClr').hidden=!S.img;$('#stand').classList.add('open')}
 $('#standFile').onchange=async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;if(!/^image\//.test(f.type)){toast('이미지 파일만 올릴 수 있어요');return}
   try{const url=URL.createObjectURL(f),im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});URL.revokeObjectURL(url);
     const sc=Math.min(1,300/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.width*sc));cv.height=Math.max(1,Math.round(im.height*sc));cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
     let d=cv.toDataURL('image/webp',.8);if(!d.startsWith('data:image/webp')||d.length>65000)d=cv.toDataURL('image/jpeg',.72);if(!okImg(d)){toast('사진이 너무 커요. 다른 사진으로 해 주세요');return}
-    setStandImg(d,me.n,true);try{sendBi&&sendBi({st:1,d,by:me.n})}catch(x){}$('#stand').classList.remove('open');toast('등신대 사진을 바꿨어요')}catch(x){toast('사진을 읽지 못했어요')}};
-$('#standClr').onclick=()=>{setStandImg('',me.n,true);try{sendBi&&sendBi({st:1,d:'',by:me.n})}catch(x){}$('#stand').classList.remove('open')};
+    const i=standCur;setStandImg(i,d,me.n,true);try{sendBi&&sendBi({st:i+1,d,by:me.n})}catch(x){}$('#stand').classList.remove('open');toast('등신대 사진을 바꿨어요')}catch(x){toast('사진을 읽지 못했어요')}};
+$('#standClr').onclick=()=>{const i=standCur;setStandImg(i,'',me.n,true);try{sendBi&&sendBi({st:i+1,d:'',by:me.n})}catch(x){}$('#stand').classList.remove('open')};
 $('#hintB').onclick=()=>{const t=$('#hintT'),o=t.hidden;t.hidden=!o;$('#hintB').setAttribute('aria-expanded',o)};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.sheet').classList.remove('open'));
 $('#vids').querySelector('[data-close]').addEventListener('click',vidsClose);
