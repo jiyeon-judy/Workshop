@@ -1587,7 +1587,7 @@ const vidId=u=>{try{const x=new URL(u);if(x.hostname.endsWith('youtu.be'))return
 let yt=null,ytReady=false,ytLoading=false,tvKey='',muted=false;
 function loadYT(){
   if(ytLoading)return;ytLoading=true;
-  window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('ytBox',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onError:()=>{tvEmpty('err')},onReady:()=>{ytReady=true;tvKey='';applyTv()},onStateChange:e=>{tvState(e.data);try{if(e.data===1&&yt.getPlaylist?.()?.length)yt.setLoop(true);if(e.data===0&&!(yt.getPlaylist?.()?.length)){yt.seekTo(0,true);yt.playVideo()}}catch(x){}renderQueue();if(curPl?.mine)hostBeat()}}})};
+  window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('ytBox',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onError:()=>{tvEmpty('err')},onReady:()=>{ytReady=true;tvKey='';applyTv();if(me.sit&&me.z==='music')setTimeout(seatPlay,400)},onStateChange:e=>{tvState(e.data);try{if(e.data===1&&yt.getPlaylist?.()?.length)yt.setLoop(true);if(e.data===0&&!(yt.getPlaylist?.()?.length)){yt.seekTo(0,true);yt.playVideo()}}catch(x){}renderQueue();if(curPl?.mine)hostBeat()}}})};
   const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>{ytLoading=false;toast('유튜브 플레이어를 불러오지 못했어요')};document.head.append(sc);
 }
 function targetPos(p){return p.play===false?p.pos:p.pos+Math.max(0,(Date.now()-(p.ts||Date.now()))/1000)}
@@ -1854,6 +1854,9 @@ function headphones(){const g=new T.Group(),k=M('#2B2730',{r:.35}),pad=M('#FF8FB
   const band=new T.Mesh(new T.TorusGeometry(.47,.04,8,28,Math.PI),k);band.position.set(0,1.08,0);band.rotation.y=Math.PI/2;g.add(band);
   [-1,1].forEach(sd=>{const c=new T.Mesh(new T.CylinderGeometry(.15,.15,.1,20),k);c.rotation.z=Math.PI/2;c.position.set(sd*.45,1.04,0);g.add(c);const pd=new T.Mesh(new T.CylinderGeometry(.11,.11,.02,20),pad);pd.rotation.z=Math.PI/2;pd.position.set(sd*.51,1.04,0);g.add(pd)});
   g.visible=false;return g}
+function seatPlay(){if(!ytReady||!me.sit||me.z!=='music'||muted)return;try{yt.unMute();yt.setVolume?.(100);if(yt.getPlayerState()!==1)yt.playVideo()}catch(e){}}
+/* browsers allow sound only right after a click: any click while seated retries */
+addEventListener('pointerdown',()=>{if(me.sit&&me.z==='music'&&ytReady&&!muted){try{if(yt.getPlayerState()!==1||yt.isMuted?.())seatPlay()}catch(e){}}},true);
 function sitAt(seat){
   const taken=[...avs.values()].some(v=>v.key!=='me'&&Array.isArray(v.d?.sit)&&Math.hypot(v.d.sit[0]-seat[0],v.d.sit[1]-seat[1])<.3);
   if(taken){toast('다른 팬이 앉아 있는 자리예요');return}
@@ -1862,7 +1865,7 @@ function sitAt(seat){
   if(!curPl){let last=null;try{last=JSON.parse(localStorage.getItem('dl-lastpl')||'null')}catch(e){}
     if(last&&ytOk(last.u)&&(plId(last.u)||vidId(last.u))){me.pl={u:String(last.u).slice(0,200),t:String(last.t||'').slice(0,30),at:Date.now(),idx:0,pos:0,ts:Date.now(),play:true};loadYT();pushPresence();refreshPl()}}
   if(curPl){const t=$('#tv');t.hidden=false;t.classList.remove('min');t.dataset.open='1';$('#tvMin').textContent='접기';muted=false;$('#tvMute').textContent='소리 끄기';
-    if(ytReady)try{yt.unMute();if(yt.getPlayerState()!==1)yt.playVideo()}catch(e){}else loadYT();toast('앉았어요 · 헤드폰 끼고 듣는 중 ♪')}
+    if(ytReady)seatPlay();else loadYT();setTimeout(seatPlay,1500);toast('앉았어요 · 헤드폰 끼고 듣는 중 ♪')}
   else{toast('앉았어요 · 들을 플레이리스트를 걸면 바로 나와요');openSongs()}
 }
 function standUp(quiet){me.sit=null;$('#bStand').hidden=true;if(!quiet){updateAv('me',me,'me');pushPresence()}}
