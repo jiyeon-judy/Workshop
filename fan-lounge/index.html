@@ -1529,7 +1529,9 @@ $('#sClr').onclick=()=>{me.song=null;pushPresence();updateAv('me',me,'me');rende
 
 /* ---------- room playlist ---------- */
 const ytOk=u=>typeof u==='string'&&/^https:\/\/(www\.|music\.|m\.)?(youtube\.com|youtu\.be)\//.test(u);
-function pickPl(){
+function pickPl(){const best0=pickPl0();if(best0||ckey(cafeName)!=='빅뱅')return best0;
+  return {u:'https://www.youtube.com/watch?v='+BB_V[0][0],t:'빅뱅 공식 MV 모음',at:1,idx:0,pos:0,ts:0,play:true,by:'예시',mine:true,ex:true,ids:BB_V.map(x=>x[0])}}
+function pickPl0(){
   let best=me.pl&&ytOk(me.pl.u)?me.pl:null;
   if(best)best={...best,by:me.n,mine:true};
   for(const[,{d}]of peers){if(!d.pl||typeof d.pl!=='object'||!ytOk(d.pl.u))continue;if(!best||(+d.pl.at||0)>(+best.at||0))best={u:String(d.pl.u).slice(0,200),t:String(d.pl.t||'').slice(0,30),at:+d.pl.at||0,idx:num(d.pl.idx,0,500,0)|0,pos:num(d.pl.pos,0,36000,0),ts:num(d.pl.ts,0,9e15,0),play:d.pl.play!==false,by:String(d.n||'팬').slice(0,10),mine:false}}
@@ -1567,7 +1569,7 @@ function applyTv(){
   if(!ytReady){loadYT();return}
   const p=curPl,key=p.u+'|'+p.at,list=plId(p.u),v=vidId(p.u);
   if(key!==tvKey){tvKey=key;const start=p.mine?0:targetPos(p);
-    if(list)yt.loadPlaylist({list,listType:'playlist',index:p.idx||0,startSeconds:start});else if(v)yt.loadVideoById({videoId:v,startSeconds:start});
+    if(p.ids)yt.loadPlaylist(p.ids,0,0);else if(list)yt.loadPlaylist({list,listType:'playlist',index:p.idx||0,startSeconds:start});else if(v)yt.loadVideoById({videoId:v,startSeconds:start});
     zoneAudio();return}
   if(p.mine)return;
   try{const idx=yt.getPlaylistIndex?.()??0,tp=targetPos(p);
@@ -1587,7 +1589,7 @@ function renderQueue(){
   const cur=Math.max(0,yt.getPlaylistIndex?.()??0),vd=yt.getVideoData?.()||{};
   if(!ids.length&&vd.video_id)ids=[vd.video_id];
   $('#tvTitle').textContent=curPl?.t||'감상실 플레이리스트';
-  $('#tvMeta').textContent=(vd.title?'♪ '+vd.title:'불러오는 중이에요…')+(ids.length?` · ${cur+1}/${ids.length}곡 · 반복 재생`:'')+(curPl?' · '+(curPl.mine?'내가 건 목록':curPl.by+'님 재생에 맞춰 듣는 중'):'');
+  $('#tvMeta').textContent=(vd.title?'♪ '+vd.title:'불러오는 중이에요…')+(ids.length?` · ${cur+1}/${ids.length}곡 · 반복 재생`:'')+(curPl?' · '+(curPl.ex?'예시 플레이리스트 · 직접 걸면 바뀌어요':curPl.mine?'내가 건 목록':curPl.by+'님 재생에 맞춰 듣는 중'):'');
   const box=$('#tvQueue');const key=ids.join(',')+'|'+cur;if(box.dataset.k===key)return;box.dataset.k=key;box.textContent='';
   ids.slice(0,50).forEach((id,i)=>{if(!/^[\w-]{6,20}$/.test(id))return;const b=document.createElement('button');b.type='button';b.setAttribute('aria-current',i===cur);b.setAttribute('aria-label',(i+1)+'번째 곡');const im=document.createElement('img');im.loading='lazy';im.alt='';im.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';b.append(im);b.onclick=()=>{try{yt.playVideoAt(i)}catch(e){}me.pl={...(curPl||{}),u:curPl.u,t:curPl.t,at:Date.now(),idx:i,pos:0,ts:Date.now(),play:true};delete me.pl.mine;delete me.pl.by;tvKey=curPl.u+'|'+me.pl.at;pushPresence();refreshPl();toast('이 곡으로 바꿨어요. 방 안 모두가 같이 넘어가요')};box.append(b)});
   box.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest',inline:'center'});
