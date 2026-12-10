@@ -456,6 +456,21 @@ body{background:#24101A}
 .sw[aria-pressed=true],.enter .sw[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px rgba(255,127,166,.5)}
 .gift img{background:rgba(255,255,255,.05)}.bnprev{background-color:transparent}
 .tvname .eq{background:rgba(255,255,255,.08)}.tv.playing .eq{background:rgba(255,127,166,.2)}
+/* no blur (12/10) */
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+:root{--glass:rgba(38,15,28,.94)}
+.panel{background:var(--glass)}
+.hbtn,.htxt,.tag .nm{background:rgba(38,15,28,.9)}
+.enter .esearch{margin-top:4px;margin-bottom:10px}
+.cafe.cnew .ci{background:rgba(255,127,166,.25);color:var(--accTop)}
+/* flat buttons, no gradients (12/10) */
+.primary,.chatform button,.fcta,.dock .send,button.primary,label.primary{background:#F27BA0!important;background-image:none!important;box-shadow:none!important;color:#2A0614!important;text-shadow:none!important}
+.primary:hover,.chatform button:hover,label.primary:hover{background:#F58FAE!important}
+.primary:disabled{background:rgba(255,255,255,.1)!important;color:rgba(255,240,244,.4)!important}
+.ehero{background:none!important}
+.estep b,.cafe .ci,.enter .cafe .ci{background:#F27BA0!important;background-image:none!important}
+.sw{box-shadow:none}
+.tag.me .nm,.pc .mini,.gift .mini,.chatlog li.mine .msg,.rad-end .rad-cta{background:#F27BA0!important;background-image:none!important;box-shadow:none!important;color:#2A0614!important}
 </style>
 </head>
 <body>
@@ -546,10 +561,9 @@ body{background:#24101A}
   <div class="ecols">
     <section class="ecol">
       <div class="estep"><b>1</b>라운지 고르기</div>
+      <input class="fld esearch" id="eCafe" maxlength="24" value="빅뱅" placeholder="🔍 아이돌이나 그룹 이름으로 찾기" aria-label="라운지 찾기" autocomplete="off">
       <div class="cafes" id="eList"></div>
-      <label class="lab" for="eCafe">라운지 이름 · 목록에 없으면 새로 열려요</label>
-      <input class="fld" id="eCafe" maxlength="24" value="빅뱅" placeholder="아이돌이나 그룹 이름">
-      <div class="help">「빅뱅」은 예시로 열어 둔 라운지예요.</div>
+      <div class="help">찾는 라운지가 없으면 그 이름으로 새로 열려요.</div>
       <div id="eSpaces"></div>
     </section>
     <section class="ecol">
@@ -1780,14 +1794,18 @@ $('#adCta').onclick=()=>toast('샘플 광고라 연결된 페이지가 없어요
 $('#adClaim').onclick=()=>{if(!adDone)return;endAd();const e={u:uid,d:today(),n:me.n,t:Date.now()};mergeFund([e]);try{sendFund&&sendFund([e])}catch(x){}openFund();toast('기여했어요! 전광판 광고까지 '+fmtPct(pct()))};
 
 /* ---------- open cafes list ---------- */
+let eQuery='';
 function renderCafes(){
   const m=new Map();
   for(const v of lobbyPeers.values()){const c=v.cafe;if(!c)continue;const k=c.toLowerCase();const e=m.get(k)||{name:c,n:0};e.n++;m.set(k,e)}
   for(const n of ['빅뱅'])if(!m.has(n))m.set(n,{name:n,n:0,ex:true});
-  const cur=$('#eCafe').value.trim().toLowerCase(),box=$('#eList');box.textContent='';
-  [...m.values()].sort((a,b)=>b.n-a.n).slice(0,30).forEach(e=>{const b=document.createElement('button');b.type='button';b.className='cafe';b.setAttribute('aria-pressed',e.name.toLowerCase()===cur);const ci=document.createElement('i');ci.className='ci';ci.textContent=[...e.name][0]||'?';const t=document.createElement('b');t.textContent=e.name;const n=document.createElement('span');if(e.n){n.className='live';n.textContent=e.n+'명 있어요'}else n.textContent=e.ex?'예시 라운지 · 비어 있어요':'비어 있어요';b.append(ci,t,n);b.onclick=()=>{$('#eCafe').value=e.name;renderCafes();drawSpaces()};box.append(b)});
+  const cur=$('#eCafe').value.trim().toLowerCase(),box=$('#eList');box.textContent='';const q=eQuery.trim().toLowerCase();
+  const list=[...m.values()].filter(e=>!q||e.name.toLowerCase().includes(q)).sort((a,b)=>b.n-a.n).slice(0,30);
+  if(q&&!list.some(e=>e.name.toLowerCase()===q)){const b=document.createElement('button');b.type='button';b.className='cafe cnew';b.setAttribute('aria-pressed','true');const ci=document.createElement('i');ci.className='ci';ci.textContent='＋';const t=document.createElement('b');t.textContent=eQuery.trim();const n=document.createElement('span');n.textContent='새 라운지로 열기';b.append(ci,t,n);b.onclick=()=>{eQuery='';renderCafes()};box.append(b)}
+  if(!list.length&&!q){const d=document.createElement('div');d.className='help';d.textContent='지금 열린 라운지가 없어요';box.append(d)}
+  list.forEach(e=>{const b=document.createElement('button');b.type='button';b.className='cafe';b.setAttribute('aria-pressed',e.name.toLowerCase()===cur);const ci=document.createElement('i');ci.className='ci';ci.textContent=[...e.name][0]||'?';const t=document.createElement('b');t.textContent=e.name;const n=document.createElement('span');if(e.n){n.className='live';n.textContent=e.n+'명 있어요'}else n.textContent=e.ex?'예시 라운지 · 비어 있어요':'비어 있어요';b.append(ci,t,n);b.onclick=()=>{$('#eCafe').value=e.name;eQuery='';renderCafes();drawSpaces()};box.append(b)});
 }
-$('#eCafe').addEventListener('input',renderCafes);
+$('#eCafe').addEventListener('input',()=>{eQuery=$('#eCafe').value;renderCafes()});
 renderCafes();drawSpaces();
 $('#bOther').onclick=async()=>{
   $('#places').classList.remove('open');$('#bPlaces').setAttribute('aria-expanded',false);
