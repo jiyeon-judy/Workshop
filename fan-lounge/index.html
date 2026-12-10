@@ -141,17 +141,90 @@ input[type=range]{accent-color:var(--acc);width:120px}
 .spaces small{color:var(--soft);font-size:12px;margin-left:auto}
 .showgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
 .likebtn[aria-pressed=true]{background:rgba(255,127,166,.22)!important;color:var(--accTop)!important}
-.fundbar{height:14px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0 6px}
-.fundbar i{display:block;height:100%;background:linear-gradient(90deg,#3DBA4E,#9BE15D);border-radius:99px;transition:width .6s}
-.fundnum{display:flex;justify-content:space-between;align-items:baseline}
-.fundnum b{font-size:34px;letter-spacing:-.5px}.fundnum span{color:var(--soft);font-size:13px}
-.contribs{list-style:none;margin:8px 0 0;padding:0;max-height:200px;overflow:auto;display:grid;gap:4px}
-.contribs li{display:flex;justify-content:space-between;font-size:13.5px;padding:8px 12px;border-radius:10px;background:var(--glass2)}
-.contribs li.mine{border:1px solid var(--acc)}
-.mybadge{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:99px;background:rgba(61,186,78,.16);color:#9BE15D;font-size:13px;font-weight:700;margin-top:10px}
-.adbox{aspect-ratio:16/9;border-radius:14px;background:linear-gradient(135deg,#1E3A2A,#123022);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px;border:1px dashed rgba(155,225,93,.4)}
-.adbox b{font-size:20px}.adbox small{color:var(--soft)}
-.adbox .cnt{font-size:44px;font-weight:800;color:#9BE15D}
+.fundp{position:relative}
+.xbtn{position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);background:var(--glass2);color:var(--ink);font-size:14px}
+.fhead{display:flex;gap:12px;align-items:center;margin-bottom:18px;padding-right:48px}
+.line2{width:42px;height:42px;border-radius:50%;background:#3DBA4E;color:#fff;font-weight:900;font-size:21px;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 0 3px rgba(61,186,78,.25)}
+.fst{font-size:12.5px;color:var(--soft)}
+.fhead h2{margin:2px 0 0;font-size:21px;line-height:1.25}
+.ledcard{border-radius:16px;padding:18px 18px 12px;border:1px solid rgba(155,225,93,.22);background:#06080A radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.2px) 0 0/5px 5px;box-shadow:inset 0 0 50px rgba(61,186,78,.12)}
+.ledlab{color:#9BE15D;font-size:13px;font-weight:700}
+.ledrow{display:flex;justify-content:space-between;align-items:baseline;margin:2px 0 4px}
+.ledrow b{font-size:48px;font-weight:900;color:#fff;letter-spacing:-1.5px;text-shadow:0 0 22px rgba(155,225,93,.5)}
+.ledrow span{color:#c9d4c4;font-size:13px}
+.fundbar{position:relative;height:12px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:6px 0 6px}
+.fundbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3DBA4E,#B6F06A);border-radius:99px;box-shadow:0 0 12px rgba(155,225,93,.7);transition:width .6s}
+.fundbar em{position:absolute;top:0;bottom:0;width:2px;background:rgba(0,0,0,.45)}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:#77836f}
+.fstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.fstats div{background:var(--glass2);border:1px solid var(--edge);border-radius:12px;padding:10px 6px;text-align:center}
+.fstats b{display:block;font-size:19px}.fstats small{font-size:11.5px;color:var(--soft)}
+.fcta{display:block;width:100%;min-height:54px;border:0;border-radius:14px;background:linear-gradient(#66D875,#2E9E40);color:#052010;font-weight:800;font-size:16px;margin-top:12px;box-shadow:0 10px 24px rgba(46,158,64,.35)}
+.fcta:disabled{background:rgba(255,255,255,.05);color:var(--soft);box-shadow:none;border:1px dashed var(--edge);cursor:default}
+.flisthead{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 8px;font-size:14px;font-weight:700}.flisthead small{color:var(--soft);font-weight:500}
+.contribs{list-style:none;margin:0;padding:0;max-height:220px;overflow:auto;display:grid;gap:6px}
+.contribs li{display:flex;align-items:center;gap:10px;font-size:14px;padding:8px 12px;border-radius:12px;background:var(--glass2)}
+.contribs li.mine{background:rgba(255,127,166,.12);box-shadow:inset 0 0 0 1px rgba(255,127,166,.45)}
+.contribs li.empty{justify-content:center;color:var(--soft);padding:16px}
+.cav{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;flex:none}
+.cname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cme{font-size:11px;background:var(--acc);color:var(--accInk);border-radius:99px;padding:2px 7px;margin-left:6px;font-weight:800;vertical-align:1px}
+.cplus{color:#9BE15D;font-weight:700;font-size:13px}.cdate{color:var(--soft);font-size:12px;min-width:38px;text-align:right}
+.mybadge{display:flex;justify-content:center;gap:6px;align-items:center;padding:8px 12px;border-radius:12px;background:rgba(61,186,78,.12);color:#9BE15D;font-size:13.5px;font-weight:700;margin-top:8px}
+.chatp{position:fixed;right:16px;bottom:88px;width:min(340px,calc(100vw - 32px));height:min(440px,calc(100vh - 200px));z-index:20;display:none;flex-direction:column;padding:0;overflow:hidden}
+.chatp.open{display:flex}
+.chathead{display:flex;align-items:center;gap:8px;padding:14px 14px 10px 16px;border-bottom:1px solid var(--edge)}
+.chathead b{font-size:15px}.chathead small{flex:1;color:var(--soft);font-size:12px}
+.chathead .xbtn{position:static;width:30px;height:30px;font-size:12px}
+.chatlog{list-style:none;margin:0;padding:12px 14px;flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.chatlog li{display:flex;flex-direction:column;align-items:flex-start;max-width:86%}
+.chatlog li .who{font-size:11.5px;color:var(--soft);margin:0 0 3px 4px}
+.chatlog li .who i{font-style:normal;opacity:.75}
+.chatlog li .msg{background:var(--glass2);border:1px solid var(--edge);border-radius:4px 14px 14px 14px;padding:7px 11px;font-size:14px;line-height:1.4;word-break:break-word}
+.chatlog li.mine{align-self:flex-end;align-items:flex-end}
+.chatlog li.mine .msg{background:linear-gradient(var(--accTop),var(--accBot));color:var(--accInk);border:0;border-radius:14px 4px 14px 14px}
+.chatlog li.sys{align-self:center;max-width:100%}.chatlog li.sys .msg{background:none;border:0;color:var(--soft);font-size:12px;padding:2px}
+.chatform{display:flex;gap:6px;padding:10px;border-top:1px solid var(--edge)}
+.chatform input{flex:1;min-width:0}
+.chatform button{border:0;border-radius:10px;padding:0 14px;background:linear-gradient(var(--accTop),var(--accBot));color:var(--accInk);font-weight:700}
+#bChat{position:relative}.dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#FF5A7A}
+@media (max-width:640px){.chatp{right:8px;left:8px;width:auto;bottom:140px;height:min(360px,calc(100vh - 240px))}}
+.rad{position:fixed;inset:0;z-index:50;background:#000;display:none;flex-direction:column;color:#fff;font-family:Pretendard,sans-serif;overflow:hidden}
+.rad.open{display:flex}
+.rad-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;z-index:3;background:linear-gradient(rgba(0,0,0,.55),transparent)}
+.rad-tag{display:flex;gap:8px;align-items:center;font-size:13px}
+.rad-tag b{background:#F7C948;color:#222;border-radius:4px;padding:2px 6px;font-size:11.5px}
+.rad-tag span{background:rgba(255,255,255,.14);border-radius:99px;padding:4px 10px}
+.rad-timer{display:flex;gap:8px;align-items:center;font-size:13px;background:rgba(0,0,0,.45);border-radius:99px;padding:4px 6px 4px 12px}
+.rad-x{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:18px;line-height:34px;text-align:center}
+.rad-stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FF9BC0 0%,#F0567F 45%,#7A1E4A 100%)}
+.rad-stage .bub{position:absolute;bottom:-40px;border-radius:50%;background:rgba(255,255,255,.35);animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh)}}
+.rad-can{position:relative;width:130px;height:230px;border-radius:34px 34px 26px 26px;background:linear-gradient(90deg,#FFE3EC,#FFFFFF 40%,#FFD1DF);box-shadow:0 30px 60px rgba(70,0,30,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:bob 2.4s ease-in-out infinite;z-index:1}
+.rad-can::before{content:'';position:absolute;top:10px;width:70%;height:10px;border-radius:8px;background:#E9B7C8}
+.rad-can i{font-style:normal;font-size:28px;font-weight:900;color:#F0567F;letter-spacing:-1px;line-height:1.05;text-align:center}
+.rad-can small{color:#B04A6E;font-size:11px;margin-top:6px;font-weight:700}
+@keyframes bob{50%{transform:translateY(-14px) rotate(-3deg)}}
+.rad-copy{position:absolute;top:16%;left:0;right:0;text-align:center;font-size:clamp(24px,5vw,40px);font-weight:900;text-shadow:0 4px 20px rgba(0,0,0,.25);animation:pop .6s both;z-index:1}
+.rad-copy small{display:block;font-size:clamp(13px,2.4vw,17px);font-weight:600;opacity:.9;margin-top:6px}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+.rad-prog{height:3px;background:rgba(255,255,255,.2)}.rad-prog i{display:block;height:100%;width:0;background:#F7C948}
+.rad-card{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#111}
+.rad-icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#FF9BC0,#F0567F);display:flex;align-items:center;justify-content:center;font-size:24px}
+.rad-card div{flex:1;min-width:0}.rad-card b{display:block;font-size:15px}.rad-card small{color:#aaa;font-size:12.5px}
+.rad-cta{border:0;border-radius:10px;background:#4A8CF7;color:#fff;font-weight:700;padding:0 16px;min-height:40px}
+.rad-end{position:absolute;inset:0;z-index:4;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(10,10,12,.92);text-align:center;padding:24px}
+.rad-end.on{display:flex}
+.rad-end .ok{width:72px;height:72px;border-radius:50%;background:#3DBA4E;display:flex;align-items:center;justify-content:center;font-size:36px}
+.rad-end b{font-size:22px}.rad-end p{color:#bbb;margin:0}
+.rad-end .rad-cta{background:linear-gradient(var(--accTop),var(--accBot));color:var(--accInk);min-height:48px;padding:0 28px;font-size:15px}
+.rad-ask{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6)}
+.rad-ask.on{display:flex}
+.rad-ask div{background:#fff;color:#222;border-radius:16px;padding:22px;width:min(320px,86vw);text-align:center}
+.rad-ask b{display:block;font-size:17px;margin-bottom:6px}.rad-ask p{font-size:14px;color:#555;margin:0 0 16px}
+.rad-ask button{width:100%;min-height:44px;border-radius:10px;border:0;font-weight:700;margin-top:6px}
+.rad-ask .k{background:#4A8CF7;color:#fff}.rad-ask .q{background:#eee;color:#444}
+.rad-sample{position:absolute;bottom:8px;right:12px;font-size:10.5px;opacity:.55;z-index:2}
 .toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-8px);background:var(--glass);border:1px solid var(--edge);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;z-index:30;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .loading{position:fixed;inset:0;display:grid;place-items:center;color:var(--soft);font-size:14px;z-index:1}
@@ -171,15 +244,22 @@ input[type=range]{accent-color:var(--acc);width:120px}
   <div class="who" id="pWho">이 장소 1명</div>
   <div class="line" id="pLine">지금은 혼자예요. 예시 팬 두 명이 함께 있어요.</div>
 </div>
-<div class="hint" id="hint" hidden>바닥 클릭 · WASD로 이동<br>드래그로 둘러보기 · 휠로 확대/축소<br>다른 팬을 누르면 들고 있는 포카를 볼 수 있어요<br>벽의 포카 보드를 누르면 자랑한 포카를 볼 수 있어요<br>현수막을 누르면 바꿀 수 있고, 입구 옆 테이블에서 특전을 받아 가요</div>
+<div class="hint" id="hint" hidden>바닥 클릭 · WASD로 이동<br>드래그로 둘러보기 · 휠로 확대/축소<br>다른 팬을 누르면 들고 있는 포카를 볼 수 있어요<br>벽의 포카 보드를 누르면 자랑한 포카를 볼 수 있어요<br>감상실 소파를 누르면 앉아서 같이 들을 수 있어요<br>현수막을 누르면 바꿀 수 있고, 입구 옆 테이블에서 특전을 받아 가요</div>
 
 <div class="dock panel" id="dock" hidden>
   <button id="bPlaces" aria-expanded="false">장소 이동</button>
   <button id="bMake">포꾸하기</button>
   <button id="bBinder">바인더</button>
   <button id="bSong" hidden>플레이리스트 · 곡</button>
+  <button id="bStand" hidden>일어나기</button>
+  <button id="bChat" aria-expanded="false">채팅<span class="dot" id="chatDot" hidden></span></button>
   <form id="chat"><input id="say" maxlength="40" placeholder="한마디" autocomplete="off" aria-label="한마디 남기기"></form>
 </div>
+<aside class="chatp panel" id="chatP" aria-label="채팅">
+  <div class="chathead"><b>채팅</b><small id="chatWho"></small><button class="xbtn" id="chatX" aria-label="채팅 닫기">✕</button></div>
+  <ul class="chatlog" id="chatLog"></ul>
+  <form class="chatform" id="chatF"><input id="chatIn" maxlength="80" placeholder="메시지 보내기" autocomplete="off" aria-label="채팅 메시지"><button type="submit">보내기</button></form>
+</aside>
 <div class="places panel" id="places">
   <button data-z="cafe" aria-pressed="true"><span>생일카페<br><small>포카 들고 모이는 곳</small></span></button>
   <button data-z="music" aria-pressed="false"><span>음악 감상실<br><small>턴테이블 라운지 · 같이 듣기</small></span></button>
@@ -246,24 +326,31 @@ input[type=range]{accent-color:var(--acc);width:120px}
   <div class="btnrow" style="margin-top:20px"><button class="ghost" data-close>닫기</button></div>
 </div></div>
 
-<div class="sheet" id="fund"><div class="panel">
-  <h2 id="fundTitle">강남역 전광판 광고</h2>
-  <div class="en">GANGNAM STATION · LINE 2</div>
-  <p id="fundLead"></p>
-  <div class="fundnum"><b id="fundPct">0%</b><span id="fundCnt"></span></div>
-  <div class="fundbar"><i id="fundBar" style="width:0"></i></div>
+<div class="sheet" id="fund"><div class="panel fundp">
+  <button class="xbtn" data-close aria-label="닫기">✕</button>
+  <div class="fhead"><span class="line2">2</span><div><div class="fst">강남역 · 2호선 전광판</div><h2 id="fundTitle">전광판 광고</h2></div></div>
+  <div class="ledcard">
+    <div class="ledlab">강남역 전광판 광고까지</div>
+    <div class="ledrow"><b id="fundPct">0%</b><span id="fundCnt"></span></div>
+    <div class="fundbar"><i id="fundBar"></i><em style="left:25%"></em><em style="left:50%"></em><em style="left:75%"></em></div>
+    <div class="ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div>
+  </div>
+  <div class="fstats"><div><b id="fsFans">0</b><small>기여한 팬</small></div><div><b id="fsToday">0</b><small>오늘 채운 횟수</small></div><div><b id="fsLeft">1,000</b><small>남은 횟수</small></div></div>
   <div id="fundMine"></div>
-  <button class="primary" id="fundGo">광고 보고 0.1% 채우기</button>
-  <div class="help" id="fundHelp">하루에 한 번 볼 수 있어요. 한 번 보면 0.1%씩 차요.</div>
-  <span class="lab">기여한 팬</span>
+  <button class="fcta" id="fundGo">▶ 광고 보고 +0.1% 채우기</button>
+  <div class="help" id="fundHelp" style="text-align:center"></div>
+  <div class="flisthead"><span>기여한 팬</span><small id="fundListN"></small></div>
   <ul class="contribs" id="fundList"></ul>
-  <div class="btnrow" style="margin-top:20px"><button class="ghost" data-close>닫기</button></div>
 </div></div>
 
-<div class="sheet" id="ad"><div class="panel">
-  <h2>광고 보는 중</h2>
-  <div class="en">AD</div>
-  <div class="adbox"><b>광고 자리 (예시)</b><small>실제 서비스에서는 여기에 보상형 광고가 나와요</small><div class="cnt" id="adCnt">15</div></div>
+<div class="rad" id="ad" role="dialog" aria-label="보상형 광고">
+  <div class="rad-top"><div class="rad-tag"><b>광고</b><span>보상 · 전광판 +0.1%</span></div><div class="rad-timer"><span id="adTxt">보상까지 15초</span><button class="rad-x" id="adX" aria-label="광고 닫기">✕</button></div></div>
+  <div class="rad-stage" id="adStage"><div class="rad-copy" id="adCopy">톡! 터지는 핑크 한 모금<small>반짝 소다 · 딸기 제로</small></div><div class="rad-can"><i>반짝<br>소다</i><small>STRAWBERRY ZERO</small></div><span class="rad-sample">샘플 광고 · 가상의 브랜드예요</span></div>
+  <div class="rad-prog"><i id="adProg"></i></div>
+  <div class="rad-card"><div class="rad-icon">🫧</div><div><b>반짝 소다</b><small>★ 4.8 · 음료 · 광고</small></div><button class="rad-cta" id="adCta">자세히 보기</button></div>
+  <div class="rad-end" id="adEnd"><div class="ok">✓</div><b>보상을 받을 수 있어요</b><p>전광판 광고가 0.1% 채워져요</p><button class="rad-cta" id="adClaim">보상 받기</button></div>
+  <div class="rad-ask" id="adAsk"><div><b>광고를 닫을까요?</b><p>지금 닫으면 보상을 받을 수 없어요.</p><button class="k" id="adKeep">계속 보기</button><button class="q" id="adQuit">닫기</button></div></div>
+</div>
   <div class="btnrow" style="margin-top:16px"><button class="ghost" id="adStop">그만 보기</button></div>
   <div class="help">끝까지 보면 전광판 광고가 0.1% 채워져요. 중간에 닫으면 채워지지 않아요.</div>
 </div></div>
@@ -418,7 +505,7 @@ $('#eGo').onclick=()=>{
 /* ---------- 3D world ---------- */
 const T=window.THREE;
 const ROOM={w:14,d:11};
-let boardMesh,stationHits=[],ledTex,lps=[],bannerMesh,giftMeshes=[],giftTex={},screenTex,screenMesh,curPl=null,renderer,scene,camera,floorMeshes=[],zones={},clock,lp,bannerTex,boardTex;
+let boardMesh,seatHits=[],stationHits=[],ledTex,lps=[],bannerMesh,giftMeshes=[],giftTex={},screenTex,screenMesh,curPl=null,renderer,scene,camera,floorMeshes=[],zones={},clock,lp,bannerTex,boardTex;
 const avs=new Map();
 if(!T){$('#loading').textContent='3D를 불러오지 못했어요. 새로고침해 주세요.'}else{
   renderer=new T.WebGLRenderer({canvas:$('#gl'),antialias:true});
@@ -549,6 +636,7 @@ function buildMusic(){
     const tz=cz-1.05;box(1.2,.03,.62,glass,cx,.62,tz,g);box(1.2,.03,.62,glass,cx,.3,tz,g);[[-.58,-.29],[.58,-.29],[-.58,.29],[.58,.29]].forEach(([dx,dz])=>cyl(.015,.015,.62,chrome,cx+dx,.31,tz+dz,g,8));
     turntable(cx-.25,.635,tz,g);phones(cx+.33,.635,tz,g)};
   const ST=[[-3.1,-1.0],[3.1,-1.0],[-3.1,2.4],[3.1,2.4]];ST.forEach(([x,z])=>station(x,z));
+  const seatMat=new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false});ST.forEach(([x,z])=>[-.5,.5].forEach(dx=>{const h=new T.Mesh(new T.BoxGeometry(1,1.1,1.1),seatMat);h.position.set(x+dx,.55,z+.05);h.userData.seat=[+(x+dx).toFixed(2),+(z-.02).toFixed(2)];g.add(h);seatHits.push(h)}));
   // warm downlights
   for(let i=0;i<12;i++){const d=new T.Mesh(new T.CircleGeometry(.09,16),new T.MeshBasicMaterial({color:'#FFF6E2'}));d.rotation.x=Math.PI/2;d.position.set(-5.5+(i%6)*2.2,4.19,-3+(i/6|0)*4);g.add(d)}
   [[-3.1,-.6],[3.1,-.6],[0,2.4]].forEach(([x,z])=>{const pl=new T.PointLight('#FFE2B8',.55,9,2);pl.position.set(x,3.4,z);g.add(pl)});
@@ -644,7 +732,7 @@ function updateAv(key,d,kind){
   if(!v){const tag=document.createElement('div');tag.className='tag'+(kind==='me'?' me':'');tag.innerHTML='<div class="bub"></div><div class="nm"></div><div class="song"></div>';$('#tags').appendChild(tag);const[wx,wz]=toWorld(num(d.x,0,1,.5),num(d.y,0,1,.7));v={key,kind,tag,pos:new T.Vector3(wx,0,wz),look:'',ck:'',face:0};avs.set(key,v)}
   v.d=d;const[tx,tz]=toWorld(num(d.x,.02,.98,.5),num(d.y,.02,.98,.7));v.target=new T.Vector3(tx,0,tz);
   const look=d.c+'|'+d.a;
-  if(look!==v.look){v.look=look;if(v.mesh)scene.remove(v.mesh);v.mesh=avatarMesh(COLORS[num(d.c,0,5,0)|0],num(d.a,0,3,0)|0);v.mesh.position.copy(v.pos);v.mesh.traverse(o=>o.userData.av=key);scene.add(v.mesh);v.ck=''}
+  if(look!==v.look){v.look=look;if(v.mesh)scene.remove(v.mesh);v.mesh=avatarMesh(COLORS[num(d.c,0,5,0)|0],num(d.a,0,3,0)|0);v.mesh.position.copy(v.pos);v.mesh.traverse(o=>o.userData.av=key);v.hp=headphones();v.mesh.add(v.hp);scene.add(v.mesh);v.ck=''}
   const card=clean(d.card),ck=card?JSON.stringify([card.id,card.t,card.s,card.bg,card.fr,card.bgc,card.st.length,card.ph.length]):'';
   if(ck!==v.ck){v.ck=ck;if(v.sprite){v.mesh.remove(v.sprite);v.sprite=null}
     if(card)cardImg(card,256).then(cv=>{if(!cv||v.ck!==ck)return;const tex=new T.CanvasTexture(cv);tex.encoding=T.sRGBEncoding;const sp=new T.Sprite(new T.SpriteMaterial({map:tex}));sp.scale.set(.46,.69,1);sp.position.set(0,2.05,0);sp.userData.av=key;v.sprite=sp;v.mesh.add(sp)})}
@@ -662,7 +750,7 @@ function collide(p){
   const z=zones[me.z];p.x=Math.max(-ROOM.w/2+.5,Math.min(ROOM.w/2-.5,p.x));p.z=Math.max(-ROOM.d/2+.6,Math.min(ROOM.d/2-.4,p.z));
   for(const[ox,oz,r]of z.obst){const dx=p.x-ox,dz=p.z-oz,d=Math.hypot(dx,dz);if(d<r&&d>0){p.x=ox+dx/d*r;p.z=oz+dz/d*r}}
 }
-function setMyTarget(wx,wz,quiet){const p=new T.Vector3(wx,0,wz);collide(p);const[nx,ny]=toNorm(p.x,p.z);me.x=nx;me.y=ny;updateAv('me',me,'me');if(!quiet)pushPresence()}
+function setMyTarget(wx,wz,quiet){if(me.sit)standUp(true);const p=new T.Vector3(wx,0,wz);collide(p);const[nx,ny]=toNorm(p.x,p.z);me.x=nx;me.y=ny;updateAv('me',me,'me');if(!quiet)pushPresence()}
 let down=null;
 const gl=$('#gl');
 gl.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,yaw,moved:false,id:e.pointerId};gl.setPointerCapture(e.pointerId)});
@@ -670,8 +758,8 @@ gl.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x;
 gl.addEventListener('pointerup',e=>{
   if(!down)return;const moved=down.moved;down=null;if(moved||!entered||!T)return;
   const r=gl.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);
-  const hits=ray.intersectObjects([...[...avs.values()].map(v=>v.mesh),zones[me.z].floor,...(me.z==='music'&&screenMesh?[screenMesh]:[]),...(me.z==='cafe'?[bannerMesh,boardMesh,...giftMeshes].filter(Boolean):[]),...(me.z==='station'?stationHits:[])],true);
-  for(const h of hits){if(h.object.userData.banner){openBanner();return}if(h.object.userData.board){openShow();return}if(h.object.userData.fund){openFund();return}if(h.object.userData.gift){openGifts();return}if(h.object.userData.screen){if(curPl){const t=$('#tv');t.classList.remove('min');t.dataset.open='1';$('#tvMin').textContent='접기'}else openSongs();return}const k=h.object.userData.av;if(k&&k!=='me'){openPeer(k);return}if(k==='me'){openBinder();return}if(h.object===zones[me.z].floor){setMyTarget(h.point.x,h.point.z);return}}
+  const hits=ray.intersectObjects([...[...avs.values()].map(v=>v.mesh),zones[me.z].floor,...(me.z==='music'&&screenMesh?[screenMesh,...seatHits]:[]),...(me.z==='cafe'?[bannerMesh,boardMesh,...giftMeshes].filter(Boolean):[]),...(me.z==='station'?stationHits:[])],true);
+  for(const h of hits){if(h.object.userData.seat){sitAt(h.object.userData.seat);return}if(h.object.userData.banner){openBanner();return}if(h.object.userData.board){openShow();return}if(h.object.userData.fund){openFund();return}if(h.object.userData.gift){openGifts();return}if(h.object.userData.screen){if(curPl){const t=$('#tv');t.classList.remove('min');t.dataset.open='1';$('#tvMin').textContent='접기'}else openSongs();return}const k=h.object.userData.av;if(k&&k!=='me'){openPeer(k);return}if(k==='me'){openBinder();return}if(h.object===zones[me.z].floor){setMyTarget(h.point.x,h.point.z);return}}
 });
 gl.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(4.5,Math.min(13,dist+e.deltaY*.01))},{passive:false});
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;keys[e.key.toLowerCase()]=true});
@@ -686,7 +774,8 @@ function frame(){
   for(const v of avs.values()){
     if(!v.mesh)continue;const d=v.target.clone().sub(v.pos);d.y=0;const len=d.length();const moving=len>.05;
     if(moving){const s=Math.min(len,2.6*dt);v.pos.add(d.multiplyScalar(s/len));v.face=Math.atan2(v.target.x-v.pos.x,v.target.z-v.pos.z)}
-    v.mesh.position.set(v.pos.x,moving?Math.abs(Math.sin(t*11))*.06:0,v.pos.z);
+    const st=v.d&&Array.isArray(v.d.sit)&&v.d.z==='music'&&me.z==='music'&&!moving;if(st)v.face=Math.PI;if(v.hp)v.hp.visible=!!st;
+    v.mesh.position.set(v.pos.x,st?.3+Math.sin(t*3.2+v.pos.x)*.012:moving?Math.abs(Math.sin(t*11))*.06:0,v.pos.z);
     let dr=v.face-v.mesh.rotation.y;dr=Math.atan2(Math.sin(dr),Math.cos(dr));v.mesh.rotation.y+=dr*Math.min(1,dt*10);
     if(v.sprite)v.sprite.position.y=2.05+Math.sin(t*2+v.pos.x)*.04;
   }
@@ -707,16 +796,22 @@ function frame(){
 }
 
 /* ---------- bots ---------- */
-const BOTS=[{k:'bot1',n:'모모',c:3,a:2,card:SAMPLE[1],song:{t:'별빛 정류장 (예시 곡)',u:''},lines:['루미 생일 축하해','포카 바꿀 사람','컵홀더 받아 가세요']},{k:'bot2',n:'하루',c:1,a:3,card:SAMPLE[2],song:{t:'첫눈 오는 밤 (예시 곡)',u:''},lines:['오늘 광고 보러 갈 거예요','이 카페 너무 예쁘다','같이 스밍해요']}].map((b,i)=>({...b,x:.35+i*.3,y:.55,say:'',sayAt:0}));
+const BOTS=[{k:'bot1',n:'모모',c:3,a:2,card:SAMPLE[1],song:{t:'별빛 정류장 (예시 곡)',u:''},lines:['루미 생일 축하해','포카 바꿀 사람','컵홀더 받아 가세요']},{k:'bot2',n:'하루',c:1,a:3,card:SAMPLE[2],song:{t:'첫눈 오는 밤 (예시 곡)',u:''},lines:['오늘 광고 보러 갈 거예요','이 카페 너무 예쁘다','같이 스밍해요']}].map((b,i)=>({...b,x:.25+i*.5,y:.35,say:'',sayAt:0,z:i?'music':'cafe'}));
 let realOthers=0;
 function botStep(){
   if(realOthers>=2){BOTS.forEach(b=>dropAv(b.k));return}
-  BOTS.forEach(b=>{if(Math.random()<.45){const p=new T.Vector3(...[(Math.random()-.5)*ROOM.w*.8,0,(Math.random()-.5)*ROOM.d*.7]);collide(p);[b.x,b.y]=toNorm(p.x,p.z)}if(Math.random()<.22){b.say=b.lines[Math.random()*b.lines.length|0];b.sayAt=Date.now()}updateAv(b.k,b,'bot')});
+  const allowed=['cafe',...(me.cfg?me.cfg.sp:ALL_SP)],mine=avs.get('me');
+  BOTS.forEach(b=>{
+    if(Math.random()<.07){const nz=allowed[Math.random()*allowed.length|0];if(nz!==b.z){b.z=nz;dropAv(b.k);[b.x,b.y]=[.2+Math.random()*.6,.15+Math.random()*.3]}}
+    if(!allowed.includes(b.z))b.z='cafe';
+    if(b.z!==me.z){dropAv(b.k);return}
+    if(Math.random()<.4||!avs.has(b.k)){for(let k=0;k<5;k++){const p=new T.Vector3((Math.random()-.5)*ROOM.w*.8,0,(Math.random()-.5)*ROOM.d*.7);collide(p);if(!mine||p.distanceTo(mine.pos)>2.2||k===4){[b.x,b.y]=toNorm(p.x,p.z);break}}}
+    if(Math.random()<.22){b.say=b.lines[Math.random()*b.lines.length|0];b.sayAt=Date.now();if(Math.random()<.4)addChat({t:b.say,n:b.n,z:b.z,bot:true,at:Date.now()})}updateAv(b.k,b,'bot')});
 }
 function setPlaceText(){
   $('#pName').textContent=cafeName+({music:' 감상실',station:' · 강남역'}[me.z]||'');$('#pSub').textContent=zones[me.z]?.sub||'';
   const n=realOthers+1;$('#pWho').textContent='이 장소 '+n+'명';
-  $('#pLine').textContent=realOthers?`팬 ${realOthers}명이 함께 있어요.`:realOthers<2&&avs.has('bot1')?'지금은 혼자예요. 예시 팬 두 명이 함께 있어요.':'지금은 혼자예요.';
+  {const nb=BOTS.filter(b=>avs.has(b.k)).length;$('#pLine').textContent=realOthers?`팬 ${realOthers}명이 함께 있어요.`:nb?`지금은 혼자예요. 예시 팬 ${nb===1?'한':'두'} 명이 함께 있어요.`:'지금은 혼자예요.'}
 }
 
 /* ---------- real-time (browser to browser) ---------- */
@@ -724,7 +819,7 @@ const APP={appId:'deokjil-lounge-workshop-v1'};
 const hash=s=>{let h=5381;for(const ch of s)h=(h*33^ch.codePointAt(0))>>>0;return h.toString(36)};
 const lobbyPeers=new Map(),peers=new Map();
 let lobby=null,sendHere=null,room=null,sendP=null,sendLike=null,sendFund=null;
-const presenceObj=()=>({n:me.n,c:me.c,a:me.a,x:+me.x.toFixed(3),y:+me.y.toFixed(3),z:me.z,say:me.say,sayAt:me.sayAt,card:me.card,song:me.song,pl:me.pl,bn:me.bn,show:me.show,likes:me.likes,cfg:me.cfg});
+const presenceObj=()=>({n:me.n,c:me.c,a:me.a,x:+me.x.toFixed(3),y:+me.y.toFixed(3),z:me.z,say:me.say,sayAt:me.sayAt,card:me.card,song:me.song,pl:me.pl,bn:me.bn,show:me.show,likes:me.likes,cfg:me.cfg,sit:me.sit||null});
 function sayHere(to){try{sendHere&&sendHere({cafe:entered?cafeName:'',cfg:entered&&me.cfg&&me.cfg.at?me.cfg:null},to)}catch(e){}}
 try{
   lobby=tJoin(APP,'lobby');const[s,g]=lobby.makeAction('here');sendHere=s;
@@ -739,6 +834,8 @@ function joinRoom(){
     g((d,id)=>{if(d&&typeof d==='object'){peers.set(id,{d,at:Date.now()});syncPeers()}});
     const[sl,gl2]=room.makeAction('lk');sendLike=sl;
     gl2((d,id)=>{if(!me.show||!d||d.id!==me.show.id)return;me.likes=(me.likes||0)+1;pushPresence();const nm=String(peers.get(id)?.d?.n||'팬').slice(0,10);toast(nm+'님이 내 자랑 포카에 하트를 보냈어요 ♥');boardDirty()});
+    const[sc2,gc2]=room.makeAction('ch');sendChat=sc2;
+    gc2((d,id)=>{if(!d||typeof d!=='object')return;const t=String(d.t||'').trim().slice(0,80);if(!t)return;addChat({t,n:String(d.n||peers.get(id)?.d?.n||'팬').slice(0,12),z:ZN[d.z]?d.z:'cafe',at:Date.now()})});
     const[sf,gf]=room.makeAction('fd');sendFund=sf;
     gf((d,id)=>{if(Array.isArray(d))mergeFund(d)});
     room.onPeerJoin(id=>{try{s(presenceObj(),id);if(fund.length)sf(fund.slice(-1500),id)}catch(e){}});
@@ -844,12 +941,12 @@ $('#moods').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const 
 $('#bPlaces').onclick=()=>{const o=$('#places').classList.toggle('open');$('#bPlaces').setAttribute('aria-expanded',o)};
 $('#places').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;setZone(b.dataset.z);$('#places').classList.remove('open');$('#bPlaces').setAttribute('aria-expanded',false)};
 function setZone(z){
-  if(me.z===z)return;me.z=z;
+  if(me.z===z)return;if(me.sit)standUp(true);me.z=z;
   document.querySelectorAll('#places [data-z]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===z));
   for(const k in zones)zones[k].g.visible=k===z;$('#bSong').hidden=z!=='music';if(z==='station')paintLED();
   for(const k of [...avs.keys()])if(k!=='me')dropAv(k);
   const mine=avs.get('me');if(mine){mine.pos.set(0,0,ROOM.d/2-1.4)}setMyTarget(0,ROOM.d/2-1.4,true);
-  pushPresence();syncPeers();BOTS.forEach(b=>avs.has(b.k)&&updateAv(b.k,b,'bot'));setPlaceText();
+  pushPresence();syncPeers();setPlaceText();
   if(curPl){const t=$('#tv');delete t.dataset.open;t.classList.toggle('min',z!=='music');$('#tvMin').textContent=z==='music'?'접기':'펼치기'}
 }
 function renderSongs(){
@@ -1067,21 +1164,41 @@ function mergeFund(list){const have=new Set(fund.map(e=>e.u+'|'+e.d));let add=0;
 const pct=()=>Math.min(100,fund.length*.1);
 const fmtPct=v=>(v>=100?'100':v.toFixed(1))+'%';
 function renderFund(){
-  const p=pct(),mineN=fund.filter(e=>e.u===uid).length,done=fund.some(e=>e.u===uid&&e.d===today());
+  const p=pct(),t0=today(),mineN=fund.filter(e=>e.u===uid).length,done=fund.some(e=>e.u===uid&&e.d===t0),fans=new Set(fund.map(e=>e.u)).size,td=fund.filter(e=>e.d===t0).length;
   $('#fundTitle').textContent=cafeName+' 전광판 광고';
-  $('#fundLead').textContent=p>=100?'100% 모였어요! 다 같이 모은 전광판 광고예요.':'광고를 한 번 볼 때마다 0.1%씩 차요. 100%가 되면 강남역 전광판 광고가 열려요.';
-  $('#fundPct').textContent=fmtPct(p);$('#fundCnt').textContent=`${Math.min(fund.length,1000).toLocaleString()} / 1,000회`;$('#fundBar').style.width=p+'%';
-  $('#fundMine').innerHTML=mineN?`<span class="mybadge">✓ 내가 기여했어요 · ${mineN}번</span>`:'';
-  const g=$('#fundGo');g.disabled=done||p>=100;g.textContent=p>=100?'목표를 다 채웠어요':done?'오늘은 기여했어요 · 내일 또 와 주세요':'광고 보고 0.1% 채우기';
-  const ul=$('#fundList');ul.textContent='';const rec=[...fund].reverse().slice(0,60);
-  if(!rec.length){const li=document.createElement('li');li.textContent='아직 기여한 팬이 없어요. 첫 번째로 채워 보세요.';ul.append(li)}
-  for(const e of rec){const li=document.createElement('li');if(e.u===uid)li.className='mine';const a=document.createElement('span');a.textContent=(e.u===uid?'나 · ':'')+e.n+'님이 기여했어요';const b=document.createElement('span');b.textContent='+0.1% · '+e.d.slice(5).replace('-','/');b.style.color='var(--soft)';li.append(a,b);ul.append(li)}
+  $('#fundPct').textContent=fmtPct(p);$('#fundCnt').textContent=`${Math.min(fund.length,1000).toLocaleString()} / 1,000회`;$('#fundBar').style.width=p>0?`max(12px,${p}%)`:'0';
+  $('#fsFans').textContent=fans.toLocaleString()+'명';$('#fsToday').textContent=td.toLocaleString()+'회';$('#fsLeft').textContent=Math.max(0,1000-fund.length).toLocaleString()+'회';
+  $('#fundMine').innerHTML=mineN?`<span class="mybadge">✓ 내가 기여했어요 · 지금까지 ${mineN}번</span>`:'';
+  const g=$('#fundGo');g.disabled=done||p>=100;g.textContent=p>=100?'🎉 100% 다 모였어요':done?'✓ 오늘 기여 완료':'▶ 광고 보고 +0.1% 채우기';
+  $('#fundHelp').textContent=p>=100?'팬들이 함께 모은 전광판 광고예요':done?'내일 또 채울 수 있어요':'하루 한 번 · 광고를 끝까지 보면 0.1%가 채워져요';
+  $('#fundListN').textContent=fund.length?fund.length.toLocaleString()+'회':'';
+  const ul=$('#fundList');ul.textContent='';const rec=[...fund].reverse().slice(0,80);
+  if(!rec.length){const li=document.createElement('li');li.className='empty';li.textContent='아직 기여한 팬이 없어요. 첫 번째로 채워 보세요';ul.append(li)}
+  const AVC=['#F0567F','#7C6CF2','#2FA88A','#F29A2E','#4A90E2','#B0569E'];
+  for(const e of rec){const li=document.createElement('li');if(e.u===uid)li.className='mine';
+    const av=document.createElement('span');av.className='cav';av.style.background=AVC[parseInt(hash(e.u),36)%AVC.length];av.textContent=[...e.n][0]||'팬';
+    const nm=document.createElement('span');nm.className='cname';nm.textContent=e.n;if(e.u===uid){const m=document.createElement('span');m.className='cme';m.textContent='나';nm.append(m)}
+    const pl=document.createElement('span');pl.className='cplus';pl.textContent='+0.1%';const dt=document.createElement('span');dt.className='cdate';dt.textContent=e.d.slice(5).replace('-','/');
+    li.append(av,nm,pl,dt);ul.append(li)}
 }
 function openFund(){renderFund();$('#fund').classList.add('open')}
-let adT=0;
-$('#fundGo').onclick=()=>{if(fund.some(e=>e.u===uid&&e.d===today()))return;let n=15;$('#adCnt').textContent=n;close('#fund');$('#ad').classList.add('open');clearInterval(adT);
-  adT=setInterval(()=>{n--;$('#adCnt').textContent=n;if(n<=0){clearInterval(adT);close('#ad');const e={u:uid,d:today(),n:me.n,t:Date.now()};mergeFund([e]);try{sendFund&&sendFund([e])}catch(x){}openFund();toast('기여했어요! 전광판 광고까지 '+fmtPct(pct()))}},1000)};
-$('#adStop').onclick=()=>{clearInterval(adT);close('#ad');openFund();toast('끝까지 보지 않아서 채워지지 않았어요')};
+let adT=0,adLeft=0,adDone=false;
+const AD_SEC=15,AD_COPY=[['톡! 터지는 핑크 한 모금','반짝 소다 · 딸기 제로'],['칼로리 걱정 없이','0kcal · 당 0g'],['오늘의 최애 음료','반짝 소다와 함께 ♥']];
+function adBubbles(){const st=$('#adStage');st.querySelectorAll('.bub').forEach(b=>b.remove());for(let i=0;i<18;i++){const b=document.createElement('span');b.className='bub';const z=8+Math.random()*26;b.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${4+Math.random()*5}s;animation-delay:${-Math.random()*6}s`;st.append(b)}}
+function adTick(){
+  adLeft--;$('#adProg').style.width=((AD_SEC-adLeft)/AD_SEC*100)+'%';
+  const ci=Math.min(AD_COPY.length-1,Math.floor((AD_SEC-adLeft)/(AD_SEC/AD_COPY.length)));const cp=$('#adCopy');if(cp.dataset.i!=String(ci)){cp.dataset.i=ci;cp.innerHTML=esc(AD_COPY[ci][0])+'<small>'+esc(AD_COPY[ci][1])+'</small>';cp.style.animation='none';cp.offsetWidth;cp.style.animation=''}
+  if(adLeft>0){$('#adTxt').textContent='보상까지 '+adLeft+'초';return}
+  clearInterval(adT);adDone=true;$('#adTxt').textContent='보상을 받을 수 있어요';$('#adEnd').classList.add('on');
+}
+function startAd(){adLeft=AD_SEC;adDone=false;$('#adProg').style.width='0';$('#adTxt').textContent='보상까지 '+AD_SEC+'초';$('#adEnd').classList.remove('on');$('#adAsk').classList.remove('on');$('#adCopy').dataset.i='';adBubbles();$('#ad').classList.add('open');clearInterval(adT);adT=setInterval(adTick,1000)}
+function endAd(){clearInterval(adT);$('#ad').classList.remove('open');$('#adAsk').classList.remove('on');$('#adEnd').classList.remove('on')}
+$('#fundGo').onclick=()=>{if(fund.some(e=>e.u===uid&&e.d===today()))return;close('#fund');startAd()};
+$('#adX').onclick=()=>{if(adDone){$('#adClaim').click();return}clearInterval(adT);$('#adAsk').classList.add('on')};
+$('#adKeep').onclick=()=>{$('#adAsk').classList.remove('on');clearInterval(adT);adT=setInterval(adTick,1000)};
+$('#adQuit').onclick=()=>{endAd();openFund();toast('끝까지 보지 않아서 채워지지 않았어요')};
+$('#adCta').onclick=()=>toast('샘플 광고라 연결된 페이지가 없어요');
+$('#adClaim').onclick=()=>{if(!adDone)return;endAd();const e={u:uid,d:today(),n:me.n,t:Date.now()};mergeFund([e]);try{sendFund&&sendFund([e])}catch(x){}openFund();toast('기여했어요! 전광판 광고까지 '+fmtPct(pct()))};
 
 /* ---------- open cafes list ---------- */
 function renderCafes(){
@@ -1095,7 +1212,7 @@ $('#eCafe').addEventListener('input',renderCafes);
 renderCafes();drawSpaces();
 $('#bOther').onclick=async()=>{
   $('#places').classList.remove('open');$('#bPlaces').setAttribute('aria-expanded',false);
-  try{room?.leave()}catch(e){}room=null;sendP=null;sendLike=null;sendFund=null;peers.clear();me.bn=null;me.cfg=null;drawSpaces();
+  try{room?.leave()}catch(e){}room=null;sendP=null;sendLike=null;sendFund=null;sendChat=null;chatLog=[];toggleChat(false);standUp(true);peers.clear();me.bn=null;me.cfg=null;drawSpaces();
   for(const k of [...avs.keys()])if(k!=='me')dropAv(k);
   if(me.z!=='cafe')setZone('cafe');
   entered=false;sayHere();['#place','#hint','#dock'].forEach(s=>$(s).hidden=true);
@@ -1103,7 +1220,38 @@ $('#bOther').onclick=async()=>{
 };
 
 /* ---------- chat, sheets, start ---------- */
-$('#chat').onsubmit=e=>{e.preventDefault();const t=$('#say').value.trim().slice(0,40);if(!t)return;me.say=t;me.sayAt=Date.now();$('#say').value='';pushPresence();updateAv('me',me,'me')};
+function headphones(){const g=new T.Group(),k=M('#2B2730',{r:.35}),pad=M('#FF8FB1',{r:.5});
+  const band=new T.Mesh(new T.TorusGeometry(.47,.04,8,28,Math.PI),k);band.position.set(0,1.08,0);band.rotation.y=Math.PI/2;g.add(band);
+  [-1,1].forEach(sd=>{const c=new T.Mesh(new T.CylinderGeometry(.15,.15,.1,20),k);c.rotation.z=Math.PI/2;c.position.set(sd*.45,1.04,0);g.add(c);const pd=new T.Mesh(new T.CylinderGeometry(.11,.11,.02,20),pad);pd.rotation.z=Math.PI/2;pd.position.set(sd*.51,1.04,0);g.add(pd)});
+  g.visible=false;return g}
+function sitAt(seat){
+  const taken=[...avs.values()].some(v=>v.key!=='me'&&Array.isArray(v.d?.sit)&&Math.hypot(v.d.sit[0]-seat[0],v.d.sit[1]-seat[1])<.3);
+  if(taken){toast('다른 팬이 앉아 있는 자리예요');return}
+  me.sit=seat;const[nx,ny]=toNorm(seat[0],seat[1]);me.x=nx;me.y=ny;updateAv('me',me,'me');pushPresence();
+  $('#bStand').hidden=false;
+  if(curPl){const t=$('#tv');t.classList.remove('min');t.dataset.open='1';$('#tvMin').textContent='접기';try{if(muted){yt.unMute();muted=false}}catch(e){}toast('앉았어요 · 헤드폰 끼고 같이 듣는 중 ♪')}
+  else{toast('앉았어요 · 같이 들을 플레이리스트를 걸어 보세요');openSongs()}
+}
+function standUp(quiet){me.sit=null;$('#bStand').hidden=true;if(!quiet){updateAv('me',me,'me');pushPresence()}}
+$('#bStand').onclick=()=>standUp();
+/* ---------- chat ---------- */
+const ZN={cafe:'생일카페',music:'감상실',station:'강남역'};
+let chatLog=[],chatUnread=0,sendChat=null;
+function addChat(m){chatLog.push(m);if(chatLog.length>120)chatLog.shift();renderChat();if(!$('#chatP').classList.contains('open')&&!m.mine&&!m.sys){chatUnread++;$('#chatDot').hidden=false}}
+function renderChat(){
+  const ul=$('#chatLog'),atEnd=ul.scrollHeight-ul.scrollTop-ul.clientHeight<40;ul.textContent='';
+  if(!chatLog.length){const li=document.createElement('li');li.className='sys';const m=document.createElement('span');m.className='msg';m.textContent='이 카페에 있는 팬들과 이야기해요';li.append(m);ul.append(li)}
+  for(const c of chatLog){const li=document.createElement('li');li.className=c.sys?'sys':c.mine?'mine':'';
+    if(!c.sys&&!c.mine){const w=document.createElement('span');w.className='who';w.textContent=(c.bot?'예시 · ':'')+c.n;const z=document.createElement('i');z.textContent=' · '+(ZN[c.z]||'');w.append(z);li.append(w)}
+    const m=document.createElement('span');m.className='msg';m.textContent=c.t;li.append(m);ul.append(li)}
+  if(atEnd||chatLog.at(-1)?.mine)ul.scrollTop=ul.scrollHeight;
+  $('#chatWho').textContent=cafeName?cafeName.slice(0,16):'';
+}
+function postChat(t){t=String(t).trim().slice(0,80);if(!t)return;const m={t,n:me.n,z:me.z,at:Date.now()};try{sendChat&&sendChat(m)}catch(e){}addChat({...m,mine:true});me.say=t.slice(0,40);me.sayAt=Date.now();pushPresence();updateAv('me',me,'me')}
+function toggleChat(open){const p=$('#chatP');open=open??!p.classList.contains('open');p.classList.toggle('open',open);$('#bChat').setAttribute('aria-expanded',open);if(open){chatUnread=0;$('#chatDot').hidden=true;renderChat();const ul=$('#chatLog');ul.scrollTop=ul.scrollHeight;if(matchMedia('(pointer:fine)').matches)$('#chatIn').focus()}}
+$('#bChat').onclick=()=>toggleChat();$('#chatX').onclick=()=>toggleChat(false);
+$('#chatF').onsubmit=e=>{e.preventDefault();postChat($('#chatIn').value);$('#chatIn').value=''};
+$('#chat').onsubmit=e=>{e.preventDefault();postChat($('#say').value);$('#say').value=''};
 const close=s=>$(s).classList.remove('open');
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.sheet').classList.remove('open'));
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s&&s.id!=='enter')s.classList.remove('open')}));
