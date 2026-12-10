@@ -298,6 +298,55 @@ input[type=range]{accent-color:var(--acc);width:120px}
 .prow{border-top-color:transparent}.chathead{border-bottom-color:transparent}.chatform{border-top-color:transparent}
 .contribs li.mine{box-shadow:none}
 .lsprev{box-shadow:none}.ehero{border-bottom:0}
+/* ===== UI skin: light "photocard" (3D rooms untouched) ===== */
+:root{color-scheme:light;--glass:rgba(255,252,253,.94);--glass2:#FFF0F4;--edge:#FFC9D9;--ink:#3B2330;--soft:#8F6878;--dim:#B596A3;--acc:#FF5C8D;--accTop:#FF86A9;--accBot:#FF4F84;--accInk:#FFFFFF}
+body{background:#FBE9EF}
+.panel{border-radius:26px;box-shadow:0 14px 40px rgba(170,60,100,.18),0 2px 6px rgba(170,60,100,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.sheet{background:rgba(80,30,50,.22)}
+.sheet p{color:var(--soft)}
+.sheet h2{color:var(--ink);letter-spacing:-.02em}
+.sheet .en,.place .en{color:var(--acc);font-weight:800}
+.primary{box-shadow:0 8px 20px rgba(255,79,132,.32);font-weight:800}
+.ghost,.icon,.xbtn{background:#FFFFFF;box-shadow:0 1px 0 rgba(170,60,100,.06),0 2px 8px rgba(170,60,100,.1)}
+.fld,.dock input,.bdrow select{background:#FFFFFF;border-color:#F4D3DE}
+.fld::placeholder,.dock input::placeholder{color:#C7A9B5}
+.sw{box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.sw[aria-pressed=true],.enter .sw[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--acc)}
+.tile,.cafe,.places button,.seg button,.moods button,.spaces label,.evcard,.gift,.songs li,.bnsel,.fstats div,.lsrow,.stk,#bnEmo button{background:var(--glass2)}
+.tile[aria-pressed=true],.cafe[aria-pressed=true],.places button[aria-pressed=true],.seg button[aria-pressed=true],.moods button[aria-pressed=true]{background:#FFE1EA;border-color:var(--acc);color:var(--ink)}
+.tile svg circle[fill="#F6D6BF"]{filter:drop-shadow(0 1px 1px rgba(0,0,0,.12))}
+/* top-left place card: a little ticket */
+.place{padding:14px 16px 14px 22px;overflow:hidden}
+.place::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(var(--accTop),#B9A2FF)}
+.place .who::before{box-shadow:0 0 0 3px rgba(255,92,141,.18)}
+.hint{color:var(--soft);text-shadow:none;background:rgba(255,252,253,.88);border-radius:16px;padding:10px 14px;box-shadow:0 6px 18px rgba(120,40,70,.14);backdrop-filter:blur(10px)}
+/* dock: white pill */
+.dock{border-radius:99px;padding:6px 8px}
+.dock button{color:var(--ink);font-weight:600;border-radius:99px}
+.dock button:hover,.dock button[aria-expanded=true]{background:var(--glass2);color:var(--acc)}
+.dock input{border-radius:99px}
+.places{border-radius:22px}
+/* name tags above heads */
+.tag .nm{background:#FFFFFF;color:var(--ink);font-weight:700;box-shadow:0 2px 8px rgba(120,40,70,.18)}
+.tag .bub{background:#FFFFFF;color:var(--ink);box-shadow:0 6px 18px rgba(120,40,70,.2)}
+.tag .song{background:rgba(255,255,255,.92);color:var(--acc);font-weight:700}
+/* entrance */
+.ehero{background:linear-gradient(120deg,#FFD6E3 0%,#FFE9F0 45%,#E8E0FF 100%);border-radius:26px 26px 0 0}
+.ehero p{color:#7A5363}.ehero .en{color:var(--acc)}.espark{color:#FF86A9}
+.estep b{color:#fff}
+.eav{background:linear-gradient(160deg,#FFE6EE,#F1EBFF)}
+.enter .cafe .ci,.cafe .ci{color:#fff;background:linear-gradient(135deg,#FF86A9,#B9A2FF)}
+.lsprev{background:radial-gradient(circle at 50% 35%,#3A2140,#1C0F20)}
+/* chat + tv */
+.chatlog li .msg{background:#FFFFFF;box-shadow:0 1px 4px rgba(120,40,70,.1)}
+.gift img{background:#FFF6F9}
+.gift .mini:disabled{background:#F3E6EB}
+.fundbar{background:rgba(255,255,255,.1)}
+.fcta:disabled{background:var(--glass2);border-color:#F4C2D2}
+.evtag{background:#F6E8EE}.evtag.on{background:#E3F6DF;color:#2E8A3E}
+.bnprev{background-color:#FFF6F9}
+details summary{color:var(--soft)}
+.cplus{color:#2E8A3E}.mybadge{background:#E3F6DF;color:#2E8A3E}
 </style>
 </head>
 <body>
