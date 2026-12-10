@@ -474,6 +474,15 @@ body{background:#24101A}
 /* same-height buttons in a row (12/10) */
 .btnrow{align-items:stretch}
 .btnrow>button,.btnrow>label,.btnrow>a{height:48px!important;min-height:48px!important;margin-top:0!important;border-radius:14px!important;display:inline-flex;align-items:center;justify-content:center;padding:0 18px}
+/* standee editor */
+.sted{display:flex;gap:16px;margin-top:12px;align-items:flex-start}
+.sted canvas{width:150px;height:360px;border-radius:12px;background:rgba(255,255,255,.06);cursor:grab;touch-action:none;flex:none}
+.stctl{flex:1;min-width:0}.stctl input[type=range]{width:100%}
+.stctl .lab{display:block;margin:10px 0 6px}.stctl .lab:first-child{margin-top:0}
+.swrow{display:flex;gap:8px;flex-wrap:wrap}
+.swrow button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;padding:0}
+.swrow button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #F27BA0}
+#stand .panel{max-width:520px}
 </style>
 </head>
 <body>
@@ -522,7 +531,18 @@ body{background:#24101A}
   <h2>포토존 등신대</h2>
   <div class="en">LIFE-SIZE STANDEE</div>
   <p id="standNote"></p>
-  <div class="btnrow"><label class="primary" for="standFile" style="display:inline-flex;align-items:center;justify-content:center;margin-top:0;flex:1;cursor:pointer">사진 올리기</label><input type="file" id="standFile" accept="image/*" hidden><button class="ghost" id="standClr" type="button">기본으로</button></div>
+  <div class="btnrow" id="standUp"><label class="primary" for="standFile" style="display:inline-flex;align-items:center;justify-content:center;margin-top:0;flex:1;cursor:pointer">사진 올리기</label><input type="file" id="standFile" accept="image/*" hidden><button class="ghost" id="standClr" type="button">기본으로</button></div>
+  <div class="sted" id="stEd" hidden>
+    <canvas id="stCv" width="300" height="720" aria-label="등신대 미리보기 · 끌어서 위치 옮기기"></canvas>
+    <div class="stctl">
+      <label class="lab" for="stZ">크기</label><input type="range" id="stZ" min="100" max="300" value="100">
+      <label class="lab" for="stB">밝기</label><input type="range" id="stB" min="70" max="140" value="100">
+      <span class="lab">테두리</span><div class="swrow" id="stF"></div>
+      <label class="lab" for="stT">아래 글자</label><input class="fld" id="stT" maxlength="12" placeholder="예: BIGBANG">
+      <div class="help">사진을 끌어서 위치를 옮길 수 있어요.</div>
+    </div>
+  </div>
+  <div class="btnrow" id="stGoRow" hidden><label class="ghost" for="standFile" style="cursor:pointer">다른 사진</label><button class="primary" id="stGo" type="button">등신대에 세우기</button></div>
   <div class="help">내가 찍었거나 써도 되는 사진만 올려 주세요. 지금 라운지에 있는 팬들에게만 보이고, 다들 나가면 처음 모양으로 돌아가요.</div>
 </div></div>
 <div class="sheet" id="vids"><div class="panel">
@@ -1229,7 +1249,7 @@ async function paintHall(){
 function paintStand(){for(let i=0;i<STN;i++)paintStand1(i)}
 function paintStand1(i){const S=stands[i],standImg=S.img;if(!S.tex)return;const c=S.tex.image.getContext('2d'),w=320,h=768;c.clearRect(0,0,w,h);
   const rr=()=>{c.beginPath();c.roundRect?c.roundRect(10,10,w-20,h-20,26):c.rect(10,10,w-20,h-20)};
-  if(standImg){c.save();rr();c.clip();const im=standImg,r=Math.max((w-20)/im.width,(h-20)/im.height);c.drawImage(im,(w-im.width*r)/2,(h-im.height*r)/2,im.width*r,im.height*r);c.restore();c.lineWidth=10;c.strokeStyle='#FFFFFF';rr();c.stroke()}
+  if(standImg){const im=standImg,r=Math.max(w/im.width,h/im.height);c.drawImage(im,(w-im.width*r)/2,(h-im.height*r)/2,im.width*r,im.height*r)}
   else if(isBB()&&bbImg(i?5:2)){c.save();rr();c.clip();coverDraw(c,bbImg(i?5:2),10,10,w-20,h-20);const g2=c.createLinearGradient(0,h*.7,0,h);g2.addColorStop(0,'rgba(0,0,0,0)');g2.addColorStop(1,'rgba(0,0,0,.6)');c.fillStyle=g2;c.fillRect(0,h*.7,w,h*.3);c.restore();c.lineWidth=10;c.strokeStyle='#FFFFFF';rr();c.stroke();c.fillStyle='#fff';c.textAlign='center';c.font='900 40px Pretendard,sans-serif';c.fillText('BIGBANG',w/2,h-64,w-40)}
   else{c.beginPath();c.moveTo(w*.5,20);c.bezierCurveTo(w*.86,20,w*.86,210,w*.62,250);c.lineTo(w*.95,320);c.lineTo(w*.92,h-20);c.lineTo(w*.08,h-20);c.lineTo(w*.05,320);c.lineTo(w*.38,250);c.bezierCurveTo(w*.14,210,w*.14,20,w*.5,20);c.closePath();
     const gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#FFB7CD');gr.addColorStop(1,'#B9A2FF');c.fillStyle=gr;c.fill();c.lineWidth=10;c.strokeStyle='#FFFFFF';c.stroke();
@@ -1572,7 +1592,7 @@ function loadYT(){
 }
 function targetPos(p){return p.play===false?p.pos:p.pos+Math.max(0,(Date.now()-(p.ts||Date.now()))/1000)}
 function applyTv(){
-  $('#tv').hidden=me.z!=='music'&&!curPl;tvEmpty(curPl?'':'none');if(!curPl){try{yt?.stopVideo?.()}catch(e){}$('#tvTitle').textContent='감상실 플레이리스트';return}
+  $('#tv').hidden=me.z!=='music';tvEmpty(curPl?'':'none');if(!curPl){try{yt?.stopVideo?.()}catch(e){}$('#tvTitle').textContent='감상실 플레이리스트';return}
   $('#tv').classList.toggle('min',me.z!=='music'&&!$('#tv').dataset.open);
   if(!ytReady){loadYT();return}
   const p=curPl,key=p.u+'|'+p.at,list=plId(p.u),v=vidId(p.u);
@@ -1891,12 +1911,34 @@ function setStandImg(i,d,by,mine){const S=stands[i];if(!d){const had=!!S.img;S.i
   if(S.img&&S.img.src===d)return;const im=new Image();im.onload=()=>{S.img=im;S.by=by;paintStand1(i);if(!mine&&by)toast(by+'님이 포토존 등신대 사진을 바꿨어요')};im.src=d}
 function openStand(i){standCur=i;const S=stands[i],n=stands.filter(x=>x.img).length;
   $('#standNote').textContent=S.img?(S.by?S.by+'님이 올린 사진이에요. ':'')+'새 사진을 올리면 바뀌어요.':`등신대는 2개까지 세울 수 있어요(지금 ${n}/2). 사진을 올리면 이 라운지 팬 모두에게 보여요.`;
-  $('#standClr').hidden=!S.img;$('#stand').classList.add('open')}
+  $('#standClr').hidden=!S.img;stE=null;$('#stEd').hidden=true;$('#stGoRow').hidden=true;$('#standUp').hidden=false;$('#stand').classList.add('open')}
+const ST_F=[['#FFFFFF','흰색'],['#F27BA0','분홍'],['#2A1A22','검정'],['#F7C948','금색'],['','없음']];let stE=null;
+$('#stF').innerHTML=ST_F.map(([c,n],i)=>`<button type="button" data-i="${i}" aria-label="${n}" style="background:${c||'transparent'};${c?'':'box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)'}"></button>`).join('');
+function stDraw(cv,E){const c=cv.getContext('2d'),w=cv.width,h=cv.height,im=E.im,fr=ST_F[E.f][0],pad=fr?12:0;c.clearRect(0,0,w,h);
+  c.save();c.beginPath();c.roundRect?c.roundRect(0,0,w,h,24):c.rect(0,0,w,h);c.clip();if(fr){c.fillStyle=fr;c.fillRect(0,0,w,h)}
+  c.beginPath();c.roundRect?c.roundRect(pad,pad,w-pad*2,h-pad*2,fr?16:24):c.rect(pad,pad,w-pad*2,h-pad*2);c.clip();
+  const iw=w-pad*2,ih=h-pad*2,r=Math.max(iw/im.width,ih/im.height)*E.z,dw=im.width*r,dh=im.height*r;
+  const mx=Math.max(0,(dw-iw)/2),my=Math.max(0,(dh-ih)/2);E.x=Math.max(-mx,Math.min(mx,E.x));E.y=Math.max(-my,Math.min(my,E.y));
+  c.filter=`brightness(${E.b})`;c.drawImage(im,pad+(iw-dw)/2+E.x,pad+(ih-dh)/2+E.y,dw,dh);c.filter='none';
+  if(E.t){const g=c.createLinearGradient(0,h*.78,0,h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.6)');c.fillStyle=g;c.fillRect(0,h*.75,w,h*.25);
+    c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.font='900 40px Pretendard,sans-serif';c.fillText(E.t,w/2,h-56,w-40)}
+  c.restore()}
+function stRender(){if(!stE)return;stDraw($('#stCv'),stE);[...$('#stF').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===stE.f))}
 $('#standFile').onchange=async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;if(!/^image\//.test(f.type)){toast('이미지 파일만 올릴 수 있어요');return}
-  try{const url=URL.createObjectURL(f),im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});URL.revokeObjectURL(url);
-    const sc=Math.min(1,300/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.width*sc));cv.height=Math.max(1,Math.round(im.height*sc));cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
-    let d=cv.toDataURL('image/webp',.8);if(!d.startsWith('data:image/webp')||d.length>65000)d=cv.toDataURL('image/jpeg',.72);if(!okImg(d)){toast('사진이 너무 커요. 다른 사진으로 해 주세요');return}
-    const i=standCur;setStandImg(i,d,me.n,true);try{sendBi&&sendBi({st:i+1,d,by:me.n})}catch(x){}$('#stand').classList.remove('open');toast('등신대 사진을 바꿨어요')}catch(x){toast('사진을 읽지 못했어요')}};
+  try{const url=URL.createObjectURL(f),im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+    const sc=Math.min(1,1400/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.width*sc));cv.height=Math.max(1,Math.round(im.height*sc));cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(url);
+    stE={im:cv,z:1,b:1,x:0,y:0,f:0,t:$('#stT').value.trim()};$('#stZ').value=100;$('#stB').value=100;$('#stEd').hidden=false;$('#stGoRow').hidden=false;$('#standUp').hidden=true;stRender()}catch(x){toast('사진을 읽지 못했어요')}};
+$('#stZ').oninput=e=>{if(stE){stE.z=e.target.value/100;stRender()}};
+$('#stB').oninput=e=>{if(stE){stE.b=e.target.value/100;stRender()}};
+$('#stT').oninput=e=>{if(stE){stE.t=e.target.value.trim().slice(0,12);stRender()}};
+$('#stF').onclick=e=>{const b=e.target.closest('[data-i]');if(b&&stE){stE.f=+b.dataset.i;stRender()}};
+{const cv=$('#stCv');let d=null;cv.addEventListener('pointerdown',e=>{if(!stE)return;d={x:e.clientX,y:e.clientY,ox:stE.x,oy:stE.y};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+  cv.addEventListener('pointermove',e=>{if(!d)return;const k=cv.width/cv.getBoundingClientRect().width;stE.x=d.ox+(e.clientX-d.x)*k;stE.y=d.oy+(e.clientY-d.y)*k;stRender()});
+  const up=()=>{d=null;cv.style.cursor='grab'};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
+$('#stGo').onclick=()=>{if(!stE)return;const out=document.createElement('canvas');out.width=300;out.height=720;stDraw(out,stE);
+  let d='';for(const q of [.82,.7,.58,.45]){d=out.toDataURL('image/webp',q);if(!d.startsWith('data:image/webp'))d=out.toDataURL('image/jpeg',q);if(d.length<68000)break}
+  if(!okImg(d)){toast('사진이 너무 커요. 다른 사진으로 해 주세요');return}
+  const i=standCur;setStandImg(i,d,me.n,true);try{sendBi&&sendBi({st:i+1,d,by:me.n})}catch(x){}$('#stand').classList.remove('open');stE=null;toast('등신대를 세웠어요')};
 $('#standClr').onclick=()=>{const i=standCur;setStandImg(i,'',me.n,true);try{sendBi&&sendBi({st:i+1,d:'',by:me.n})}catch(x){}$('#stand').classList.remove('open')};
 $('#hintB').onclick=()=>{const t=$('#hintT'),o=t.hidden;t.hidden=!o;$('#hintB').setAttribute('aria-expanded',o)};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.sheet').classList.remove('open'));
